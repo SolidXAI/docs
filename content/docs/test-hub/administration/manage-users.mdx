@@ -13,8 +13,14 @@ Open **Users → Invite User**. Enter an email address, optional full name, and 
 
 After sending an invitation, confirm the user appears in the list and can sign in. Give each teammate a separate account, and remove access when they no longer need it.
 
+## Give access to an application
+
+An invitation provides portal access. To make an application visible to an Editor or Runner, open that application's **Application → Access → Members**, select the teammate, and save. Their role determines which actions they can perform within the applications they can access. Admins can see every application.
+
+The member list also governs access to the application's related scenarios, runs, schedules, and reports. **Notifications → Users** selects message recipients and is separate from membership. See [Control application access](/docs/test-hub/reference/applications/add-and-manage-an-application#control-application-access).
+
 <Callout type="info" title="Separate portal access from test credentials">
-  Test Hub invitations grant access to the portal. They do not create accounts in the application under test. Add that application's test credentials under **Secret Keys**.
+  Test Hub invitations grant access to the portal. They do not create accounts in the application under test. Add that application's test credentials in **Environments → Logins & secrets**, or **Environments → Test logins & secrets** for mobile.
 </Callout>
 
 {/* Screenshot: Invite User form with email, name, and user-type controls; conceal real addresses. */}

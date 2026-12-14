@@ -2,8 +2,11 @@
   "title": "Applications",
   "pages": [
     "add-and-manage-an-application",
+    "configure-secrets-and-sign-in",
     "connect-source-code",
-    "configure-secrets-and-sign-in"
+    "application-documents",
+    "set-up-environments",
+    "set-up-a-mobile-app"
   ],
   "icon": "app-window"
 }

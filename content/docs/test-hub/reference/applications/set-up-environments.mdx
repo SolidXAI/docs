@@ -1,0 +1,60 @@
+---
+title: Set up environments
+description: Choose where web tests run and keep each target's configuration together.
+icon: globe
+---
+
+After completing **Basics**, **Credentials**, **Repository**, and **Documents**, open the application's **Environments** tab to configure the places its web tests run. One application can have several environments, such as staging and a preview started from source, while keeping the same scenario catalog.
+
+<Cards>
+  <Card title="Existing Website">Run against an application already deployed at a website and optional API address.</Card>
+  <Card title="Start from Code">Let Test Hub start a preview from the connected repository.</Card>
+</Cards>
+
+## Add an environment
+
+Choose **Add environment** and select its type. Give it a name that will be clear in run selectors and results.
+
+<Tabs>
+  <TabItem value="Existing website" label="Existing website">
+
+Enter the **Website address** and an optional **API address** when the API has a different address. Use addresses the runner can reach. This environment runs the deployed application; connecting a repository or feature commit does not update that deployment.
+
+  </TabItem>
+  <TabItem value="Start from code" label="Start from code">
+
+Select the branch and configure **How it starts**:
+
+| Field | What to enter |
+| --- | --- |
+| **Start command** | The command that starts the app and keeps it running. |
+| **Setup commands** | Optional preparation commands, one per line, such as installing dependencies and building the project. |
+| **Folder** | The repository subfolder containing the app, when it is not at the repository root. |
+| **Environment values** | Configuration needed by the application and its startup commands. |
+
+Test Hub assigns a free port through `$PORT`; the app must listen on it. Environment values are written to the working folder's `.env` file and passed to the commands. A feature preview uses the feature's linked code rather than this environment's ordinary branch selection.
+
+  </TabItem>
+</Tabs>
+
+In **Test logins & secrets**, choose to add values now, copy them from another environment, or add them later. Copied credentials are independent values; review them for the new target. Check the **Review** step before creating the environment.
+
+## Edit and start an environment
+
+Select an environment from the list. **Setup** holds its name and target or startup configuration. **Start from code** also has an **Environment values** tab. Use the save controls for configuration changes; the page warns before leaving unsaved edits.
+
+For a preview, review its readiness and startup status. If it fails to start, check its startup error, commands, folder, and configuration before retrying. Saving an environment and successfully starting the application are separate outcomes.
+
+The **Default** badge identifies the default environment. Select the intended environment in **Start run** or in a feature's **Code** group before executing tests.
+
+<DocScreenshot src="/img/test-hub/environment-setup.png" alt="The Default environment uses the addresses of an existing website." caption="The Default environment uses the addresses of an existing website." width={2978} height={1450} />
+
+## Configure test credentials
+
+Open the selected environment's **Logins & secrets** tab to manage usernames, passwords, and keys used by scenarios. Each secret edit saves separately. Definitions refer to these values by name, for example `${secret:TEST_PASSWORD}`, rather than storing credentials in the scenario JSON.
+
+Application startup values and test credentials serve different purposes: startup values configure the preview application; test credentials let scenarios use it. See [Configure secrets and sign-in](/docs/test-hub/reference/applications/configure-secrets-and-sign-in).
+
+<Callout type="info" title="Mobile applications">
+Mobile applications use their build and device configuration rather than this web environment list. Open **Environments → Test logins & secrets** to manage their credentials. See [Set up a mobile app](/docs/test-hub/reference/applications/set-up-a-mobile-app).
+</Callout>

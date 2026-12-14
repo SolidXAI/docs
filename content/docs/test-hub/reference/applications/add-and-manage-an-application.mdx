@@ -4,36 +4,90 @@ description: Register the target and understand its application settings.
 icon: app-window
 ---
 
-Each Test Hub application stores a target URL, optional repository and test credentials, scenarios, and run history. Register a separate application for an environment with a different URL or test account.
+Follow the application wizard in order: **Basics → Credentials → Repository → Documents**. The first four guides in this section follow those steps. Configure additional environments afterward.
+
+Each Test Hub application stores its target URL or mobile build, optional repository and test credentials, documents, scenarios, and run history. Use **Environments** to configure different web targets and test accounts within the same application.
 
 ## Create an application
 
-Choose **Applications → New Application**. The wizard saves the record when you finish its three stages:
+Open **Applications** and choose **Add**. The wizard saves the record when you finish its four steps:
 
-| Stage | Configuration |
+| Step | Configuration |
 | --- | --- |
-| **Basics** | Name, optional description, **Web** or **Mobile**, **SolidX native** or **Non-SolidX**, and the application URL. A web application can also have an optional **API Base URL**. |
-| **Credentials** | Password or OTP sign-in for a test account, or **Skip for now**. |
-| **Repository** | Git account, repository, and branch, or **Skip repository**. |
+| **Basics** | Name, optional description, **Web** or **Mobile**. A web application also chooses **Non-SolidX** or **SolidX native** and enters a **URL**, an **API base URL**, or both. A mobile application configures its platform and build. |
+| [**Credentials**](/docs/test-hub/reference/applications/configure-secrets-and-sign-in) | Password, OTP via email, or OTP via mobile for a test account, or **Skip for now**. |
+| [**Repository**](/docs/test-hub/reference/applications/connect-source-code) | Git account, repository, and branch, or **Skip repository**. |
+| [**Documents**](/docs/test-hub/reference/applications/application-documents) | Optional BRDs, PRDs, or API specs; they upload after the application exists. |
 
-UI and API are scenario types within a web application; they are not application types in this wizard. If UI and API use the same origin, the API base URL can match the application URL. A selected repository is cloned when the application is created.
+Nothing is written until **Create application**. A repository that cannot be connected does not undo the application: connect it later from **Source Code**. Failed document or build uploads also leave the application in place and can be retried from its tabs.
 
-{/* Screenshot: Basics stage showing the Web/Mobile, platform, and URL fields. */}
+UI and API are scenario types within a web application; they are not application types in this wizard. If UI and API use the same origin, leave **API Base URL** empty or repeat the frontend URL. The API base URL defaults to the frontend URL when omitted.
+
+{/* Screenshot: Basics step showing the Web/Mobile choice, platform, and URL fields. */}
 
 <Callout type="warning" title="Use a URL the runner can reach">
-  A remote runner cannot use your laptop's `localhost` address directly. Confirm reachability from the environment that will execute the tests.
+  A remote runner cannot use your laptop's `localhost` address directly. Production Test Hub deployments require HTTPS for configured web addresses. Confirm reachability from the environment that will execute the tests. For mobile, see [Set up a mobile app](/docs/test-hub/reference/applications/set-up-a-mobile-app).
 </Callout>
 
-## Work with the application
+<DocScreenshot src="/img/test-hub/application-basics.png" alt="The Basics step identifies the application and its web target." caption="The Basics step identifies the application and its web target." width={2622} height={1478} />
+
+<DocVideo
+  src="/videos/test-hub/application-setup-v1.mp4"
+  poster="/videos/test-hub/application-setup-v1-poster.jpg"
+  title="Add a web application"
+  caption="Watch the Basics, Credentials, Repository, and Documents steps, then the application creation confirmation. Documents are optional in this example."
+/>
+
+## Understand the application tabs
 
 | Tab | What you can do |
 | --- | --- |
-| **Application** | Review URLs, platform, tags, notifications, and security options. |
-| **Secret Keys** | Review credentials saved during setup or add values later if a test needs them. |
-| **Source Code** | Review or sync the repository and run code coverage. |
-| **Discovery** | Review proposed scenarios before authoring. |
-| **Scenarios** | Inspect saved tests and their steps. |
+| **Application** | Edit the name, description, type, tags, target URLs, notifications, and security options. |
+| **Feature testing** (web applications) | Plan a change, link its code, test draft scenarios, and review publication to regression. |
+| **Environments** | Configure deployed web targets or previews started from code, with their test logins and secrets. For mobile applications, manage test logins and secrets here without a web environment list. |
+| **Scenarios** | Browse, filter, group, and tick scenarios; open a scenario's details, code, run history, and dependencies. |
+| **Documents** | Upload BRDs, PRDs, and API specs, and add instruction files from the repository. |
 | **Runs** | Start a run and inspect its history and evidence. |
+| **Source Code** | Review or sync the repository and configure PR scanning. |
+| **Discovery** | Discover and review candidate scenarios from the repository, and run code coverage. |
 | **Security** | Start a security scan and review findings. |
 
-For the next setup tasks, see [Configure secrets and sign-in](/docs/test-hub/reference/applications/configure-secrets-and-sign-in) and [Connect source code](/docs/test-hub/reference/applications/connect-source-code).
+## Edit the application
+
+Use **Save changes** for the application fields below. Mobile build uploads and removals are separate operations and take effect when they complete:
+
+- **Basics**: name, description, **Web** or **Mobile**, and application tags. The name is limited to 75 characters.
+- **Web app**: platform, **Frontend URL**, and **API Base URL**. A web application needs at least one of the two URLs.
+- **Mobile app**: platform, build source, package or bundle id, and uploaded builds. See [Set up a mobile app](/docs/test-hub/reference/applications/set-up-a-mobile-app).
+- **Tests JSON path**: a read-only path retained for the application. Manage current scenario definitions through **Scenarios** and the scenario **Code** editor.
+- **Notifications**: **Webhook** and its URL, **Notify on Failure**, **Notify on Success**, and the **Users** who receive those emails. See [Email and webhook notifications](/docs/test-hub/reference/automation/email-and-webhook-notifications).
+- **Access**: **Members** who can see the application and its related records. See [Control application access](#control-application-access).
+- **Security**: **Scan dependencies**. Code and committed-secret checks always run; dependency advisories are optional. See [Run scans and review security findings](/docs/test-hub/reference/coverage-and-security/run-scans-and-review-security-findings).
+
+Application tags label the application. Scenario filters and run selection use the tags assigned to individual scenarios. Changing the type or platform does not rewrite authored scenarios; review them after a structural change. A mobile platform cannot change while a build is uploaded.
+
+## Control application access
+
+On the **Application** tab, find **Access → Members**, select the teammates who need access, and choose **Save changes**.
+
+Admins can see every application. Other users see applications they belong to and the associated scenarios, runs, schedules, and reports, subject to their role permissions. A Test Hub user who creates an application is added as a member automatically.
+
+Membership and notification recipients are separate:
+
+| Field | Purpose |
+| --- | --- |
+| **Access → Members** | Controls access to the application and its related records. |
+| **Notifications → Users** | Selects recipients for enabled run notifications. Selecting a recipient does not grant application membership. |
+
+Removing yourself from **Members** removes your access unless you are an Admin. If a teammate cannot find an application, check both their portal role and its member list.
+
+{/* Screenshot: Application tab showing Access and Members, with the Notifications Users field shown separately; conceal personal details. */}
+
+## Continue setup
+
+<Cards>
+  <Card title="Next: Credentials" href="/docs/test-hub/reference/applications/configure-secrets-and-sign-in">Choose how the agent signs in to the application.</Card>
+  <Card title="Mobile Application Details" href="/docs/test-hub/reference/applications/set-up-a-mobile-app">Check platform, build, and device requirements when registering a mobile target.</Card>
+</Cards>
+
+After registration, use [Environments](/docs/test-hub/reference/applications/set-up-environments) for additional web targets and [Feature testing](/docs/test-hub/reference/feature-testing/plan-a-feature-test) to test a particular change.

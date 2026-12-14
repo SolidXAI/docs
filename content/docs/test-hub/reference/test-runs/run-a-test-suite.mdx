@@ -4,30 +4,70 @@ description: Choose the scenarios and execution options for a Test Hub run.
 icon: play
 ---
 
+import { ListChecks, Tags } from 'lucide-react';
+
 A run executes authored scenarios for one application and records their results. Review the saved tests in **Scenarios** first; Discovery proposals cannot run.
 
-## Start a run
+## Choose what to run
 
-Select **Start Run** on the application page. The dialog lets you choose:
+There are two ways to choose scenarios, and the Start Run dialog uses whichever you set up:
+
+<Cards>
+<Card icon={<ListChecks />} title="Select Scenarios">
+
+On the **Scenarios** tab, tick the scenarios to run. The dialog lists them by group and adds any scenarios they depend on, so prerequisites run first without being ticked.
+
+</Card>
+<Card icon={<Tags />} title="Choose by Tags">
+
+Leave nothing ticked and use **Choose by tags instead**. Select one or more tags under **Scenarios to include**; the run includes every scenario carrying any selected tag.
+
+</Card>
+</Cards>
+
+Ticked scenarios take precedence. Choosing tags clears the ticks. With no ticks and no tags, the run includes every authored scenario. The dialog shows how many scenarios will run, and the **Run** button reflects that count. If the selected tags match nothing, the button is disabled.
+
+{/* Screenshot: Start Run dialog with ticked scenarios, the added dependencies, and the Choose by tags instead control. */}
+
+<DocScreenshot src="/img/test-hub/start-run.png" alt="Choose the viewport, environment, and scenario scope before starting a run." caption="Choose the viewport, environment, and scenario scope before starting a run." width={986} height={1414} />
+
+## Set the execution options
 
 | Option | Effect |
 | --- | --- |
-| **Viewport** | Desktop, mobile, or custom dimensions. |
-| **Scenario tags** | Limit the run to matching authored scenarios. Leave empty to run all. |
-| **Capture failure artifacts** | Keep available evidence when a scenario fails. |
-| **Record API logs** | Include API request and response logs. |
-| **Show browser window** | Display the Chromium runner while UI tests execute. |
+| **Environment** | The deployed target or preview configuration for a web run. Check the selected target and its test credentials. |
+| **Viewport** | Desktop, mobile, or custom dimensions. Browser applications only; a mobile application uses a device and build instead. |
+| **Device** / **Simulator or iPhone** | The emulator, phone, simulator, or iPhone for a mobile run. See [Set up a mobile app](/docs/test-hub/reference/applications/set-up-a-mobile-app). |
+| **Capture failure artifacts** | Keeps the browser console and network log, or the device log on mobile, for failed scenarios. |
+| **Record API logs** | Stores request and response details for `api.request` steps. |
+| **Show browser window** | Runs a visible Chromium window on the runner. Available for browser applications outside production. |
+| **Show the emulator or Simulator window** | Lets you watch a mobile run. Hidden when the run targets a USB phone. |
 
-The last three options are under **Advanced options**. Choose **Run** after checking that the application URL and required test account are available to the runner.
+The evidence options are under **Advanced options**. The dialog also states whether whole-run video recording is on and when a recording will be kept; change **Record video** and **Keep videos of passing runs** in **Test Hub Settings**.
 
-{/* Screenshot: Start Run dialog with viewport, scenario tags, and Advanced options visible. */}
+Choose **Run** after checking that the application target and required test account are available to the runner. A mobile run that needs a build offers to upload or choose one in the same dialog.
+
+Feature drafts run from the feature's **In testing** group rather than from this regression selector. See [Author and run feature drafts](/docs/test-hub/reference/feature-testing/author-and-run-feature-drafts).
+
+<DocVideo
+  src="/videos/test-hub/run-tests-v2.mp4"
+  poster="/videos/test-hub/run-tests-v2-poster.jpg"
+  title="Run a test suite"
+  caption="Start a Caseflow run, watch browser execution, and review the completed run summary."
+/>
+
+<DocScreenshot src="/img/test-hub/runs-history.png" alt="Run history shows the completed suite and its environment." caption="Run history shows the completed suite and its environment." width={2958} height={1370} />
 
 ## Follow progress
 
-Open **Runs** to see the active run and its completed history. Read the final counts only after execution ends: **Passed**, **Failed**, and **Not executed** are distinct outcomes. If the run stops after a failure, later scenarios may be not executed.
+Open **Runs** to see the active run and its completed history. The overview summarizes success rate, total runs, runs in progress, and duration. Open a run to inspect its results; use the live-run browser view when available to watch browser execution. A run streams scenario results while it executes, and its page updates live. Use the status filters to show **Passed**, **Failed**, or **Not executed** scenarios.
+
+Read the final counts only after execution ends. If **Stop run on first test scenario failure** is on, the run stops after the first failure and later scenarios are not executed. If it is off, later scenarios still run but a failed scenario's dependents are skipped.
+
+Use **Cancel** while a run is active, or **Re-run** on a completed run. A re-run replays that run's scenario selection and options rather than running every scenario.
 
 <Callout type="warning" title="A partial run is not a passing suite">
-  A scenario marked **Not executed** has no test result. Review the earlier failure and the **Stop run on first test scenario failure** setting before interpreting the suite total.
+  A scenario marked **Not executed** has no test result. Review the earlier failure and the stop-on-first-failure setting before interpreting the suite total.
 </Callout>
 
-Open a completed run to inspect scenario steps and available evidence. See [Review results and investigate failures](/docs/test-hub/reference/test-runs/review-results-and-investigate-failures).
+Open a completed run to inspect scenario steps, API logs, run output, and any retained whole-run video. When a recording is available, click a scenario row with a timestamp to play its segment; use the row's chevron to expand its step results. See [Review results and investigate failures](/docs/test-hub/reference/test-runs/review-results-and-investigate-failures).

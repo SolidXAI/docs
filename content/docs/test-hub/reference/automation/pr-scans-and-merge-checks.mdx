@@ -8,7 +8,7 @@ PR scans examine source changes and report findings before they merge. They comp
 
 ## Enable scanning
 
-Connect the application's repository, then open **Source Code → Security Scanning** and enable **Scan pull requests**. The Git account needs the pull-request, status-check, and webhook permissions described in **Git Accounts → Add**. Test Hub registers a webhook with the repository provider. The provider must be able to reach the configured webhook URL; a laptop's `localhost` address is not reachable from a hosted Git provider.
+Connect the application's repository, then open **Source Code → Security Scanning**. If **Scan pull requests** is available for its provider, enable it there. The Git account needs the pull-request, status-check, and webhook permissions described in **Git Accounts → Add**. Test Hub registers a webhook with the repository provider. The provider must be able to reach the configured webhook URL; a laptop's `localhost` address is not reachable from a hosted Git provider. **AWS CodeCommit does not support Test Hub pull-request scanning**; its control is disabled.
 
 To require the security check before merging, enable **Block merges when the scan fails** in the same panel. This requires additional repository administration permission. Confirm that the panel reports the merge gate as enforced, then open a test pull request to verify the scan and check result. Review the failure threshold under **Advanced settings**.
 

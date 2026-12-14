@@ -20,7 +20,7 @@ The command registers the project's server with supported coding agents found on
 
 ## Use Test Hub from the coding agent
 
-First register the target in **Applications → New Application**. The wizard collects its URL, optional credentials, and optional repository. Name the application in your requests so the coding agent uses the intended Test Hub record.
+First register the target: open **Applications**, choose **Add**, and complete the wizard's URL or mobile build, optional credentials, and optional repository. Name the application in your requests so the coding agent uses the intended Test Hub record.
 
 <Tabs defaultValue="discover">
   <TabItem value="discover" label="Discover">
@@ -51,6 +51,6 @@ First register the target in **Applications → New Application**. The wizard co
 
 ## Run and inspect
 
-Choose **Start Run** in the portal. The dialog includes all authored scenarios by default; select scenario tags to narrow the suite. Choose a viewport and review artifact and API-log options under **Advanced options**. Inspect the completed result in **Runs**, including failed steps and available evidence.
+Choose **Start Run** in the portal. Tick scenarios on **Scenarios** to run those and their dependencies, or use **Choose by tags instead** to pick tags; with neither, the run includes all authored scenarios. Choose a viewport and review artifact and API-log options under **Advanced options**. Inspect the completed result in **Runs**, including failed steps, captured artifacts, and a whole-run video when one was kept under Test Hub's recording settings.
 
 If no proposals or scenarios appear, confirm that the coding agent loaded the MCP connection after restart, that the correct SolidX project is running, and that the request targeted the correct application. Check the tools exposed by the SolidX MCP server in your coding agent.

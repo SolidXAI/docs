@@ -1,0 +1,77 @@
+---
+title: Plan a feature test
+description: Turn a requirement into a reviewed plan before authoring its scenarios.
+icon: clipboard-list
+---
+
+Use **Feature testing** to plan and test a specific change, then publish its reviewed scenarios to the application's regression suite. A feature holds its requirement, documents, test plan, code target, drafts, and run history together.
+
+<Cards>
+  <Card title="1. Plan the Feature" href="#create-the-feature">Describe the change and decide which scenarios to add, update, or retire.</Card>
+  <Card title="2. Author and Run Drafts" href="/docs/test-hub/reference/feature-testing/author-and-run-feature-drafts">Link the code and environment, inspect drafts, and test them.</Card>
+  <Card title="3. Publish to Regression" href="/docs/test-hub/reference/feature-testing/publish-to-regression">Review the changes before applying them to the saved suite.</Card>
+</Cards>
+
+For broad test discovery across an application's repository, use [Discover and author scenarios](/docs/test-hub/reference/scenarios/discover-review-and-author-scenarios). A feature test starts with the change you intend to deliver.
+
+## Create the feature
+
+Open an application, choose **Feature testing**, then **New feature test**.
+
+<Tabs>
+  <TabItem value="Manual description" label="Manual description">
+
+Enter a title, a description of what changes and who uses it, and acceptance criteria. Write one observable condition per line. Choose **Create** to open the feature.
+
+```text
+Title: Ticket search and status filters
+Description: Support agents can find tickets by title and status.
+Acceptance criteria:
+- Searching by title shows matching tickets.
+- Selecting a status restricts the results to that status.
+- A search with no matches shows an empty state.
+```
+
+  </TabItem>
+  <TabItem value="Jira or Linear" label="Jira or Linear">
+
+Choose the tracker and enter the issue reference requested by the form. The integration must be configured for Test Hub to read the issue. Review the imported requirement before generating a plan.
+
+For an imported feature, **Refresh from Jira** or **Refresh from Linear** previews changes. Choose **Apply changes** to accept them or **Keep what I have** to retain the current requirement.
+
+  </TabItem>
+</Tabs>
+
+The separate **Test-case file** source is marked **coming soon**. To use existing manual test cases now, upload them to the feature's **Documents** area after creating the feature.
+
+<DocScreenshot src="/img/test-hub/feature-requirement.png" alt="The feature requirement and acceptance criteria stay together in Planning." caption="The feature requirement and acceptance criteria stay together in Planning." width={2968} height={1432} />
+
+## Add supporting documents
+
+Expand **Planning**. Attach requirement documents, API specifications, or manual test cases in **Documents**. The feature accepts up to 20 documents, including PDF, Word, XLSX, CSV, Markdown, text, and OpenAPI/Swagger JSON or YAML.
+
+Mark a test-case sheet as **Manual test cases** so the planning agent treats its rows as cases to account for. Add a description explaining what each document covers, and wait for conversion to finish before generating the plan. Manual test cases can be uploaded as XLSX, CSV, DOCX, or Markdown.
+
+## Review the test plan
+
+Choose **Generate** beside **Test plan** to ask the agent to plan from the requirement, criteria, and documents. The agent panel must be signed in. You can also write the plan with **Add scenario**, **Modify existing scenario → Add update**, and **Retire existing scenario → Add retire**.
+
+| Plan item | When to use it |
+| --- | --- |
+| **Add** | A behavior needs a new scenario. |
+| **Update** | An existing active scenario needs to change. Select that scenario rather than creating a duplicate. |
+| **Retire** | The feature makes an existing scenario obsolete. Select it and give a retirement reason. It has no runnable draft. |
+
+Expand each item to review its title and steps. An **Action** says what the tester does; a **Check** says what must be true. The step's origin distinguishes requirement, agent, and tester contributions. Check that every acceptance criterion has an expected result and that manual test-case rows are accounted for.
+
+Reorder, duplicate, or remove items and steps as needed, then choose **Save plan**. Saving a plan without a code target moves the feature to **Waiting for code**.
+
+<Callout type="info" title="The plan locks when drafts exist">
+Review the plan before generating scenarios. Once drafts exist, use **Discard drafts and edit plan** if the plan itself must change. Read the confirmation before discarding that work.
+</Callout>
+
+## Follow the page's next action
+
+The header shows the current stage, the next action, the linked code, and the environment. **Planning**, **Code**, and **In testing** are expandable groups; later groups explain what must happen before they become available.
+
+Continue with [Author and run feature drafts](/docs/test-hub/reference/feature-testing/author-and-run-feature-drafts) after saving the plan.

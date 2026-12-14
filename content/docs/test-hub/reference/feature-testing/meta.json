@@ -1,0 +1,5 @@
+{
+  "title": "Feature testing",
+  "icon": "clipboard-check",
+  "pages": ["plan-a-feature-test", "author-and-run-feature-drafts", "publish-to-regression"]
+}

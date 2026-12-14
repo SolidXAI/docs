@@ -94,8 +94,8 @@ export default function HomePage() {
           </span>
           <div className="mt-6 overflow-hidden rounded-lg border">
             <Image
-              src="/img/test-hub/dashboard-overview.png"
-              alt="Test Hub dashboard"
+              src="/img/test-hub/run-results.png"
+              alt="Test Hub run results"
               width={500}
               height={300}
               className="w-full transition-transform duration-300 group-hover:scale-[1.02]"

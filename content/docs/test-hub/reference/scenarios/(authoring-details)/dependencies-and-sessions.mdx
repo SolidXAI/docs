@@ -1,0 +1,77 @@
+---
+title: Dependencies and sessions
+description: Choose reusable starting states and inspect scenario prerequisites.
+icon: git-branch
+---
+
+A UI or API scenario starts in its own session. Use a **setup** for a reusable starting state, such as signing in as a test account. Use a **dependency** when another scenario must pass first. Open a scenario through [Review and edit scenarios](/docs/test-hub/reference/scenarios/manage-and-refine-scenarios) to inspect both relationships.
+
+<Cards>
+  <Card title="Setup">Prepares a named starting state. Scenarios restore it before their checks.</Card>
+  <Card title="Dependency">Gates execution on another scenario's result. It does not supply the starting session.</Card>
+</Cards>
+
+## Inspect starting states
+
+Expand **Setups** above the application's scenario list. Each entry shows its name, key, and type. Open the setup for its details, or choose **Used by** to filter the scenarios that restore it. The **Starts from** filter also narrows the catalog to a setup or scenarios that start signed out.
+
+Setups are not scenarios. They are not selected as standalone tests and are not counted in scenario totals or pass rates. When a selected scenario needs a setup, the runner prepares the required starting state.
+
+## Restore a setup
+
+In a UI or API scenario's **Code**, use the setup's key:
+
+```json
+{
+  "restoreFrom": "auth-default"
+}
+```
+
+Replace `auth-default` with a setup saved in the same application. The scenario runs in a separate session restored from that setup. UI setups provide browser state; API setups can establish the authenticated state needed by API requests.
+
+To prepare the setup separately for this scenario, use the object form:
+
+```json
+{
+  "restoreFrom": {
+    "setup": "auth-default",
+    "fresh": true
+  }
+}
+```
+
+The catalog labels this as its own session. This is useful when a scenario must prepare its own starting state rather than reuse the setup's prepared state for the run.
+
+<Callout type="info" title="Session state and application data">
+Restoring session state does not restore the application's database. Create or prepare the records a test needs and account for changes made by other tests. A fresh browser alone does not create a fresh database.
+</Callout>
+
+## Start signed out
+
+Leave `restoreFrom` unset for a UI or API scenario that must begin without a saved sign-in state, such as an invalid-password check. Its session starts fresh. The explicit `"session": "fresh"` setting is also accepted.
+
+<Callout type="warning" title="Older shared-session definitions">
+Current UI and API definitions use setups for reusable state. Do not copy older examples that use `session: "shared"`, `session: "restore"`, `saveSession`, or a scenario key in `restoreFrom`. Validation reports those older forms when editing a definition. Mobile scenarios have separate device and session behavior; review their configuration independently.
+</Callout>
+
+## Require another scenario to pass
+
+Use `dependsOn` for prerequisite scenario keys. Keys are the definition's `id` values, not display names or numeric record IDs.
+
+```json
+{
+  "dependsOn": ["create-ticket"]
+}
+```
+
+Selecting a scenario includes its prerequisites automatically. If a prerequisite fails, dependent scenarios are blocked when execution continues. With stop-on-first-failure enabled, the run ends before later scenarios execute.
+
+Open **Dependencies** on the scenario detail page to inspect **Starts from**, **Gated by**, and **Gates**. Keep execution prerequisites and setup restoration explicit: `dependsOn` alone does not restore the prerequisite's session.
+
+<DocScreenshot src="/img/test-hub/scenario-dependencies.png" alt="Dependencies separates the starting setup from execution gates." caption="Dependencies separates the starting setup from execution gates." width={2962} height={1304} />
+
+## Validate and verify
+
+Choose **Validate** in **Code**, resolve reported problems, and save. Run the scenario with its setup and prerequisites. Validation checks the definition; execution confirms the starting state works against the selected environment.
+
+If the page redirects to sign-in, inspect the setup and environment's credentials before changing a selector. Use the setup results and scenario steps in the run to identify where preparation failed. See [Review results and investigate failures](/docs/test-hub/reference/test-runs/review-results-and-investigate-failures).

@@ -13,7 +13,7 @@ Start the agent from your SolidX project with `solidctl agent start` and keep it
 The agent panel asks for a **SolidX API key** on first sign-in. Generate it under **Solid Core → API Keys**. This key authenticates the agent to the SolidX project; it is separate from the credentials used to sign in to the application under test.
 
 <Callout type="warning" title="Keep test credentials out of prompts">
-  Enter a test account in the application wizard or add encrypted keys on **Secret Keys**. Do not paste passwords into chat or scenario steps.
+  Enter a test account in the application wizard or add keys in **Environments → Logins & secrets** (or **Environments → Test logins & secrets** for mobile). Do not paste passwords into chat or scenario steps.
 </Callout>
 
 ## Discover scenarios
@@ -30,7 +30,7 @@ The agent returns candidate scenarios in chat. Open their outlines to check the 
 
 ## Author and verify
 
-Select **Author selected** in the agent's proposal list. The agent writes the scenarios and reports anything it could not author. In **Scenarios**, compare the saved titles with the proposals you selected and expand a scenario to inspect its steps, assertions, and secret references.
+Select **Author selected** in the agent's proposal list. The agent writes the scenarios and reports anything it could not author. In **Scenarios**, compare the saved titles with the proposals you selected and open a scenario to inspect its steps, assertions, and secret references.
 
 <Callout type="tip" title="If fewer scenarios appear than you selected">
   Read the agent's response for missing credentials or other prerequisites. Resolve the issue, then author the remaining proposals.
@@ -38,7 +38,7 @@ Select **Author selected** in the agent's proposal list. The agent writes the sc
 
 ## Run the suite
 
-Choose **Start Run** on the application page. Without a scenario tag filter, Test Hub runs all authored scenarios. Use a tag to limit the set, choose a viewport, and review **Advanced options** before starting. The **Runs** tab shows the result and available failure evidence.
+Choose **Start Run** on the application page. Tick scenarios on the **Scenarios** tab to run just those, or leave nothing ticked and use **Choose by tags instead**. With no ticks and no tags, Test Hub runs all authored scenarios. Choose a viewport, review **Advanced options**, and start the run. The run page shows the result, captured artifacts, and a whole-run video when one was kept under Test Hub's recording settings.
 
 {/* Screenshot: Authored scenario with expanded steps beside a completed run result. */}
 

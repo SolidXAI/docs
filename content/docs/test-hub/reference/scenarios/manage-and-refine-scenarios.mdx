@@ -1,21 +1,111 @@
 ---
-title: Manage and refine scenarios
-description: Keep authored tests aligned with the application.
+title: Review and edit scenarios
+description: Inspect saved steps, edit scenario properties and code, and review earlier results.
 icon: list-filter
 ---
 
-The application's **Scenarios** tab is the inventory of tests that can run. Search by name or tag, filter by **UI** or **API**, and expand a scenario to review its steps and assertions. Use a small, consistent set of tags for workflows or risk areas; those same tags can narrow a run.
+import { Folders, Play } from 'lucide-react';
+
+After [authoring scenarios](/docs/test-hub/reference/scenarios/discover-review-and-author-scenarios), open the application's **Scenarios** tab and choose a scenario name. Its detail page shows what the test does, how it is configured, and its previous results.
+
+## Find a saved scenario
+
+The toolbar searches names, scenario keys, and tags. Use the filters to narrow the list:
+
+| Filter | Values |
+| --- | --- |
+| **Type** | **UI** or **API**. Hidden for a mobile application, whose scenarios are all mobile. |
+| **Priority** | **High**, **Medium**, or **Low**. |
+| **Starts from** | Any starting state, signed out, or a named setup. |
+| **Group** | A named group, or **Ungrouped**. |
+| **Tag** | Any tag used by the application's scenarios. |
+
+In the **Type** and **Priority** menus, **Clear selection** removes an active filter.
+
+Scenarios are listed under their groups. Collapse a group to shorten the list; choose 25, 50, or 100 rows per page. Pages keep whole groups together; a page can contain more than the selected row count to avoid splitting a group.
+
+Tick scenarios to select them for the next run. **Select all** in a group ticks its scenarios; **Start Run** then runs those scenarios and anything they depend on. **Delete** removes the ticked scenarios after confirmation; their past run results are kept.
+
+Choose **New group** in the toolbar to create a group. The group header menu provides **Rename group** and **Delete group**. For moving scenarios, group selection, and deletion behavior, see [Organize scenario groups](/docs/test-hub/reference/scenarios/organize-scenario-groups).
+
+{/* Screenshot: Scenarios tab with filters, two groups, and several ticked scenarios. */}
+
+<DocVideo
+  src="/videos/test-hub/review-scenario-v2.mp4"
+  poster="/videos/test-hub/review-scenario-v2-poster.jpg"
+  title="Review a saved scenario"
+  caption="Open a scenario, expand its step arguments, inspect its properties, and switch to its code."
+/>
+
+<DocScreenshot src="/img/test-hub/scenario-catalog.png" alt="Grouped scenarios, reusable setups, and catalog filters." caption="Grouped scenarios, reusable setups, and catalog filters." width={2962} height={1466} />
+
+## Inspect the scenario
+
+A scenario detail page has four tabs. Use the tabs to switch between the definition, results, and relationships:
+
+| Tab | What it shows |
+| --- | --- |
+| **Scenario details** | Name, key, type, group, priority, step timeout, steps, and tags. |
+| **Code** | The stored scenario JSON, with validation before saving. |
+| **Run history** | This scenario's runs, newest first, with step results and links to the run. |
+| **Dependencies** | The starting setup, prerequisite scenarios, and scenarios gated by this one. |
+
+The header also shows the scenario version. **Show retired** includes scenarios retired from the suite. Retired scenarios are view only and cannot be edited, deleted, or run from their detail page.
+
+### Scenario details
+
+Read the **Steps** list to check the actions and assertions. Each step has a readable title, an action icon, an operation label, and a phase such as **Given**, **When**, or **Then**. Click its title or chevron to expand its arguments, such as a selector, request URL, input value, or expected result. Use **Edit in Code** to change the definition.
+
+The **Properties** panel holds the name, group, priority, and step timeout. The key and type identify the scenario, while **Source** shows how it was created. Tags have their own panel.
+
+<Callout type="info" title="Changes save automatically">
+
+Property changes save automatically. The name and step timeout save when the field loses focus or you press Enter; group, priority, and tags save as soon as you change them. A save indicator shows whether the change is saving, saved, or failed.
+
+</Callout>
+
+**Step timeout** applies to every step in the scenario. Saving this field also clears individual step timeout overrides previously set in **Code**. Leave it empty to use the runner's default. The steps list shows each step's phase and timeout; use **Edit in Code** for changes that are not available as fields.
+
+Keep names focused on behavior and expected outcome, such as “Reject an invalid customer email,” rather than a route or ticket number alone. Tags should describe a workflow, risk area, or release subset; the same tags drive the Scenarios filters and **Choose by tags** in Start Run.
+
+<DocScreenshot src="/img/test-hub/scenario-details.png" alt="Expand a step to inspect its arguments alongside the scenario properties." caption="Expand a step to inspect its arguments alongside the scenario properties." width={2974} height={1462} />
+
+### Code
+
+The **Code** tab shows the scenario as stored. Use **Format** to format the JSON, **Discard** to undo unsaved edits, and **Validate** to check the JSON syntax and the scenario schema without saving.
+
+**Save** runs the same checks and stores the scenario only when there are no problems. Problems are listed with their line, and the cursor moves to the first one. Validation checks the definition; run the scenario to verify its behavior against the application.
+
+{/* Screenshot: Code tab with a validation problem listed and the cursor on the affected line. */}
+
+### Run history
+
+Run history lists this scenario's results newest first, with duration, status, and a step summary. Expand a run to inspect step results and API output, or follow the link to the full run for any retained video and the other scenarios.
+
+In **Step results**, **Random** labels show the generated values used by a step, and **Extracted** labels show text captured by a `match` expression. For example, you can check which generated email address a request used in a particular run. See [Inspect generated test data](/docs/test-hub/reference/test-runs/review-results-and-investigate-failures#inspect-generated-test-data) for details.
+
+## Setups and dependencies
+
+Expand **Setups** above the scenario list to inspect reusable starting states. **Used by** narrows the list to scenarios that use a setup. Setups are not tests and do not count toward scenario totals or pass rates.
+
+
+Open **Dependencies** to inspect the scenario's prerequisites and the scenarios that use it. Execution order and browser session reuse are separate settings: `dependsOn` alone does not restore a signed-in session. See [Dependencies and sessions](/docs/test-hub/reference/scenarios/dependencies-and-sessions) for configuration and examples.
 
 ## Update a scenario when the application changes
 
-When a UI control or API contract changes, expand the scenario and use **View source JSON** to locate its definition. Update the affected steps through the SolidX Agent or in the scenario source file, then validate the file and confirm the updated scenario still appears in **Scenarios**. Run a suite or tagged subset containing it before relying on it in a schedule.
+When a UI control or API contract changes, open the scenario, update the affected steps in **Code**, validate, and save. Run that scenario or a tagged subset before relying on it in a schedule. Keep the expected user outcome intact while changing technical details, and remove duplicate cases that check the same behavior with the same data.
 
-Keep the expected user outcome intact while changing technical details. Remove duplicate cases that check the same behavior with the same data.
+After a change, check that secret references still resolve and that the scenario does not rely on a record created by an unrelated test. See [Configure secrets and sign-in](/docs/test-hub/reference/applications/configure-secrets-and-sign-in).
 
-## Keep a suite readable
+## Related guides
 
-Use titles that describe the behavior and expected outcome, such as “Reject an invalid customer email,” rather than a route or ticket number alone. Tags should identify a meaningful workflow, risk area, or release subset. Avoid adding a new tag for each scenario; a small shared vocabulary makes run filters useful.
+<Cards>
+  <Card icon={<Folders />} title="Organize Scenario Groups" href="/docs/test-hub/reference/scenarios/organize-scenario-groups">
+    Arrange a growing catalog.
+  </Card>
+  <Card icon={<Play />} title="Run a Test Suite" href="/docs/test-hub/reference/test-runs/run-a-test-suite">
+    Execute the reviewed tests.
+  </Card>
+</Cards>
 
-After a change, compare the authored scenario with the current application. Check that secret references still resolve and that the scenario does not rely on a record created by an unrelated test. Use a manual run to confirm the updated steps before the next scheduled execution.
-
-{/* Screenshot: Scenario list filtered by tag with one case expanded to show its steps and View source JSON control. */}
+For a specific authoring issue, see [UI scenarios](/docs/test-hub/reference/scenarios/write-ui-scenarios), [API scenarios](/docs/test-hub/reference/scenarios/write-api-scenarios), or [Dependencies and sessions](/docs/test-hub/reference/scenarios/dependencies-and-sessions).

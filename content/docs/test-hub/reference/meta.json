@@ -2,6 +2,7 @@
   "title": "Reference",
   "pages": [
     "applications",
+    "feature-testing",
     "scenarios",
     "test-runs",
     "automation",

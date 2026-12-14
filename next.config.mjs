@@ -15,7 +15,19 @@ const config = {
         destination: '/docs/test-hub/getting-started/quickstart',
         permanent: false,
       },
-      ...['quick-start', 'developer-docs', 'recipes', 'tutorial', 'admin-docs', 'product-modules'].flatMap((section) => [
+      ...['/docs/product-modules/test-hub', '/docs/solidx/product-modules/test-hub'].flatMap((source) => [
+        {
+          source,
+          destination: '/docs/test-hub/getting-started/quickstart',
+          permanent: true,
+        },
+        {
+          source: `${source}/:path*`,
+          destination: '/docs/test-hub/getting-started/quickstart',
+          permanent: true,
+        },
+      ]),
+      ...['quick-start', 'developer-docs', 'recipes', 'tutorial', 'admin-docs'].flatMap((section) => [
         {
           source: `/docs/${section}`,
           destination: `/docs/solidx/${section}`,

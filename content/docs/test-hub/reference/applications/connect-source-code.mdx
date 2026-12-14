@@ -4,22 +4,46 @@ description: Give Test Hub access to the routes and behavior behind your applica
 icon: git-branch
 ---
 
-A repository connection lets Test Hub inspect the application's routes and behavior when proposing tests. It also supports code coverage and source-based security checks. Source code may differ from the deployed application, so review proposals against the running application before authoring.
+A repository connection lets Test Hub inspect the application's routes and behavior when proposing tests. It is required for discovery, agent files, code coverage, and source-based security checks. Source code may differ from the deployed application, so review proposals against the running application before authoring.
 
 ## Select the repository
 
-Choose a Git account, repository, and branch in the application's **Repository** wizard stage. You can skip that stage and connect later from **Source Code**. After connecting, the tab shows the selected repository, branch, commit, and sync status. Use **Sync** after relevant source changes.
+Choose a Git account, repository, and branch in the application's **Repository** wizard step. You can skip that step and connect later from **Source Code**. After connecting, the tab shows the selected repository, branch, commit, last sync time, and sync status. Use **Sync** after relevant source changes; a failed clone shows its error and a **Retry** action.
 
-{/* Screenshot: Source Code tab with repository, branch, commit, and Sync control. */}
+In the wizard, choose **Continue** after selecting the repository, or **Skip repository** to move to **Documents** without a connection. The clone starts after the application is created.
+
+<DocScreenshot src="/img/test-hub/application-repository.png" alt="Repository step in the application wizard." caption="Repository step in the application wizard." width={2202} height={1294} />
+
+Discovery and agent files read the selected branch. If cloning fails, confirm the account can read the repository and the branch still exists.
+
+{/* Screenshot: Source Code tab with repository, branch, commit, sync status, and Sync control. */}
+
+<DocScreenshot src="/img/test-hub/source-code.png" alt="The connected repository, tracked branch, sync status, and commit." caption="The connected repository, tracked branch, sync status, and commit." width={2976} height={1324} />
 
 ## Add a Git account
 
-If the account is not listed, open **Git Accounts → Add**. The form supports GitHub, GitLab, Gitea, and AWS CodeCommit. Give the account a name, select a provider, and enter its access token. The token is encrypted and will not be shown again.
+If the account is not listed, open **Git Accounts** and choose **Add**. The form supports GitHub, GitLab, Gitea, and AWS CodeCommit. Give the account a name, select a provider, and enter its access token. Gitea also needs its host URL; AWS CodeCommit takes an IAM access key pair and region instead of a token. The token is encrypted and will not be shown again.
 
 For GitHub source sync, the form calls for repository **Contents: Read-only** access. Pull request scans, comments, checks, webhooks, and merge blocking need additional permissions identified in that form. Grant the permissions required for the workflows you intend to use.
 
 <Callout type="tip" title="Match source to deployment">
-  Select the branch used for the deployed application when possible. If cloning fails, confirm the account can read the repository and the branch still exists.
+  Select the branch used for the deployed application when possible. A repository that cannot be cloned does not delete the application; fix the account or branch, then retry from **Source Code**.
 </Callout>
 
-Next, [discover scenarios](/docs/test-hub/reference/scenarios/discover-review-and-author-scenarios) and compare the proposals with the application's live UI and API.
+## Disconnect a repository
+
+On **Source Code**, choose **Disconnect** and review the confirmation. Confirming disconnect removes the cloned files, clears the repository connection, and clears the application's discovery candidates and discovery history.
+
+Authored scenarios already saved in the catalog and past test runs are kept. Reconnect a repository before starting source-based discovery, coverage, or security scans again.
+
+{/* Screenshot: Disconnect repository confirmation explaining what is removed and what is kept. */}
+
+## Use the connection
+
+- **Coverage**: choose **Run Code Coverage** on **Discovery** to compare authored scenarios with UI and API routes. See [Measure coverage and find gaps](/docs/test-hub/reference/coverage-and-security/measure-coverage-and-find-gaps).
+- **Security**: the **Security** tab scans the connected source. Pull-request scanning is configured under **Source Code → Security Scanning**. See [Run scans and review security findings](/docs/test-hub/reference/coverage-and-security/run-scans-and-review-security-findings) and [PR scans and merge checks](/docs/test-hub/reference/automation/pr-scans-and-merge-checks).
+- **Agent context**: add repository instruction files such as `AGENTS.md` on **Documents**. See [Manage application documents](/docs/test-hub/reference/applications/application-documents).
+
+## Continue setup
+
+Continue to [Manage application documents](/docs/test-hub/reference/applications/application-documents), the wizard's **Documents** step. After registration, [discover scenarios](/docs/test-hub/reference/scenarios/discover-review-and-author-scenarios) and compare proposals with the live UI and API.

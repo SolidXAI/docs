@@ -1,0 +1,66 @@
+---
+title: Manage application documents
+description: Give the agent business context and project instructions to use while discovering and authoring scenarios.
+icon: files
+---
+
+The **Documents** tab holds two kinds of context for the agent:
+
+- **Uploaded documents** such as a BRD, PRD, or OpenAPI specification.
+- **Agent files** such as `AGENTS.md` that stay in the repository and are read from the selected branch.
+
+Documents inform discovery and authoring. They are not runnable tests and do not appear in run results.
+
+## Add documents during registration
+
+**Documents** is the last step of the application wizard, after **Repository**. Attach any business requirements or API specifications the agent should read and give each file a description. You can finish without documents and add them later.
+
+Choose **Create application** to finish the wizard. Documents upload after the application record is created. Check their conversion status on the application's **Documents** tab before relying on them for discovery or authoring.
+
+<DocScreenshot src="/img/test-hub/application-documents.png" alt="Documents step in the application wizard." caption="Documents step in the application wizard." width={2082} height={1164} />
+
+## Upload a document
+
+On the **Documents** tab, choose **Choose files** and pick one or more files. Allowed types are PDF, Word (`.docx`), Excel (`.xlsx`), CSV, Markdown, plain text, JSON, and YAML, including OpenAPI/Swagger specs. An application can have up to 20 uploaded documents.
+
+Every document needs a description. Write what it is and when the agent should read it, for example “Checkout BRD — read before proposing payment scenarios.”
+
+The list shows each file's type, size, description, and conversion status:
+
+| Status | Meaning |
+| --- | --- |
+| **Converting** | Test Hub is extracting text for the agent. The list refreshes until it finishes. |
+| **Ready** | The document can be used. |
+| **Failed** | Conversion failed. Read the message and choose **Retry**, or remove and upload a new copy. |
+| **File missing** | The original file can no longer be found. |
+
+Use the actions on a row to open the original, edit its description, retry conversion, or remove it. Removing a document does not affect scenarios already authored from it.
+
+<Callout type="info" title="PDF and Word conversion">
+  PDF and Word files are converted on the Test Hub server. If conversion is not available, the tab explains why and offers **Retry setup**. Other supported document types can still upload.
+</Callout>
+
+{/* Screenshot: Documents tab with one Ready document, one Converting document, and descriptions visible. */}
+
+## Add an agent file
+
+Agent files are instruction files already in the repository, such as `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.cursorrules`, or `.github/copilot-instructions.md`. Test Hub references them in place rather than copying them, so they follow the selected repository checkout. Sync the repository after changing the source files.
+
+1. Connect a repository on **Source Code** and wait for the clone to finish.
+2. On **Documents**, review the suggested instruction files. Tick the ones the agent should read and adjust each description.
+3. Choose **Add selected**.
+4. To use a file that was not suggested, search under **Find another file in the repository**, pick a path, and describe what the agent should take from it.
+
+Agent files are only offered when a repository is connected and its clone is ready. If either is missing, the tab says what to do. Removing an agent file does not delete it from the repository.
+
+{/* Screenshot: Agent files suggestions with one file ticked and a description field open. */}
+
+<Callout type="tip" title="Keep context focused">
+  Prefer short, relevant documents over a large library. Clear descriptions help the agent choose the right document for a scenario instead of reading everything.
+</Callout>
+
+## After registration
+
+The four wizard steps are complete. Check the created application and any upload or repository messages. If you need another web target or a preview started from source, continue to [Set up environments](/docs/test-hub/reference/applications/set-up-environments).
+
+To begin creating tests, use [Discover and author scenarios](/docs/test-hub/reference/scenarios/discover-review-and-author-scenarios), or [Feature testing](/docs/test-hub/reference/feature-testing/plan-a-feature-test) for a specific change.

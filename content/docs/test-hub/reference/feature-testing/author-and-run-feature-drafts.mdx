@@ -1,0 +1,78 @@
+---
+title: Author and run feature drafts
+description: Test the planned scenarios against the feature's code and selected environment.
+icon: flask-conical
+---
+
+After [saving the test plan](/docs/test-hub/reference/feature-testing/plan-a-feature-test), expand **Code** to choose the version of the application and where to test it. Draft scenarios remain inside the feature until you publish them to regression.
+
+## Link the code and environment
+
+<Steps>
+<Step>
+### Select the code
+
+Choose **Branch** or **Pull request**, select the target, and choose **Link**. Test Hub records the resolved commit in the header. Pull-request selection depends on support from the repository provider; use a branch when it is unavailable.
+
+The application needs a [connected repository](/docs/test-hub/reference/applications/connect-source-code). Use **Sync** to resolve the linked target again after new commits.
+</Step>
+<Step>
+### Choose where to test
+
+Select an **Environment**. The page explains how that environment will be used.
+
+| Environment | What executes |
+| --- | --- |
+| **Existing website / Fixed** | The application already deployed at that environment's addresses. The run is recorded against the linked feature commit, but linking code does not deploy it. |
+| **Start from code / Ephemeral** | A preview built from the feature's linked code, using the environment's startup configuration. |
+
+Use [Set up environments](/docs/test-hub/reference/applications/set-up-environments) to configure targets, startup commands, and credentials. Confirm a fixed environment actually contains the feature before interpreting its results.
+</Step>
+<Step>
+### Generate the drafts
+
+When the plan is saved and code is linked, the feature is **Ready**. Choose **Generate** in **Scenarios**. The agent creates drafts for **Add** and **Update** items and fills their steps from the plan, source, and running application. **Retire** items have no draft to run.
+
+On a Start from code environment, the preview may need time to start. Review any startup or agent error before retrying generation.
+</Step>
+</Steps>
+
+<DocScreenshot src="/img/test-hub/feature-code.png" alt="The linked branch, commit, and environment are visible before generating drafts." caption="The linked branch, commit, and environment are visible before generating drafts." width={1172} height={644} />
+
+## Inspect a draft
+
+Expand **In testing**. In **Drafts**, an added scenario shows its steps; an updated scenario shows its changes against the published definition. A retirement shows the existing scenario and retirement reason. Expand step details or the JSON view to inspect arguments.
+
+<DocScreenshot src="/img/test-hub/feature-testing.png" alt="The feature's In testing section lists draft scenarios with selection and Run selected controls." caption="Review the feature drafts, then select the scenarios to run." width={2968} height={628} />
+
+Open an Add or Update draft to edit its definition. Keep the planned actions and checks represented, and use the displayed validation errors to correct the format. Saving a draft does not change the regression scenario.
+
+<Callout type="warning" title="Generation is not verification">
+A generated skeleton still needs real actions and assertions. Placeholders must be replaced before it can run or publish. A saved draft is not evidence that the feature works.
+</Callout>
+
+### Check coverage gaps
+
+A draft records a coverage gap when a planned check cannot be expressed or observed, such as a condition that needs unavailable test data. Read the check and reason. Resolve the missing coverage when possible and record its resolution; do not remove a failing assertion merely to make the result green.
+
+Plan-step coverage is different from the application's [route coverage report](/docs/test-hub/reference/coverage-and-security/measure-coverage-and-find-gaps). Here, the question is whether the draft accounts for the actions and checks in this feature's plan.
+
+## Run and retest
+
+Tick drafts and choose **Run selected**, or use **Select all** first. Retirements are not runnable. The feature's **Run history** keeps its executions so you can inspect results against the code and environment used.
+
+Use **Retest** after a code fix: it picks up new commits from the linked target and repeats the last run. Review the commit shown in the header and the new result. If the draft itself is wrong, fix it and run it again. If the application fails the intended check, keep that check and report the defect.
+
+<Accordions>
+  <Accordion title="The agent asks me to sign in">
+Sign in to the agent panel before using Generate. An authenticated Test Hub portal session and an authenticated agent panel are separate requirements. A failed agent sign-in does not mean the plan or feature was deleted.
+  </Accordion>
+  <Accordion title="The preview will not start">
+Check the selected environment's setup and start commands, working folder, environment values, and startup error. The app must use the port assigned by Test Hub. Retry after fixing the startup problem; a fixed website's successful run does not verify a failed preview.
+  </Accordion>
+  <Accordion title="A draft has not passed on the latest changes">
+Run the current draft on the current linked commit. A passing result from an older definition or commit does not verify the latest changes. Read the draft's error and run details before editing assertions.
+  </Accordion>
+</Accordions>
+
+When the drafts and their evidence are ready for review, continue to [Publish to regression](/docs/test-hub/reference/feature-testing/publish-to-regression).
