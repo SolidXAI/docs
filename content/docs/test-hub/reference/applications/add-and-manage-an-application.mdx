@@ -8,6 +8,8 @@ Follow the application wizard in order: **Basics → Credentials → Repository 
 
 Each Test Hub application stores its target URL or mobile build, optional repository and test credentials, documents, scenarios, and run history. Use **Environments** to configure different web targets and test accounts within the same application.
 
+<DocScreenshot src="/img/test-hub/applications-list.png" alt="Applications registered in Test Hub." caption="Open an application to manage its scenarios, environments, and runs." width={3004} height={1538} />
+
 ## Create an application
 
 Open **Applications** and choose **Add**. The wizard saves the record when you finish its four steps:
@@ -42,7 +44,7 @@ UI and API are scenario types within a web application; they are not application
 
 | Tab | What you can do |
 | --- | --- |
-| **Application** | Edit the name, description, type, tags, target URLs, notifications, and security options. |
+| **Application** | Edit the name, description, type, platform, tags, notifications, and application membership. For mobile apps, manage build settings here. |
 | **Feature testing** (web applications) | Plan a change, link its code, test draft scenarios, and review publication to regression. |
 | **Environments** | Configure deployed web targets or previews started from code, with their test logins and secrets. For mobile applications, manage test logins and secrets here without a web environment list. |
 | **Scenarios** | Browse, filter, group, and tick scenarios; open a scenario's details, code, run history, and dependencies. |
@@ -57,12 +59,12 @@ UI and API are scenario types within a web application; they are not application
 Use **Save changes** for the application fields below. Mobile build uploads and removals are separate operations and take effect when they complete:
 
 - **Basics**: name, description, **Web** or **Mobile**, and application tags. The name is limited to 75 characters.
-- **Web app**: platform, **Frontend URL**, and **API Base URL**. A web application needs at least one of the two URLs.
+- **Web app**: choose **Non-SolidX** or **SolidX native** under **Platform**. Manage target addresses under [Environments](/docs/test-hub/reference/applications/set-up-environments). The creation wizard requires at least one application or API address.
 - **Mobile app**: platform, build source, package or bundle id, and uploaded builds. See [Set up a mobile app](/docs/test-hub/reference/applications/set-up-a-mobile-app).
-- **Tests JSON path**: a read-only path retained for the application. Manage current scenario definitions through **Scenarios** and the scenario **Code** editor.
+- **Scenario definitions**: open **Scenarios** and use the scenario **Code** editor to inspect or edit a saved test.
 - **Notifications**: **Webhook** and its URL, **Notify on Failure**, **Notify on Success**, and the **Users** who receive those emails. See [Email and webhook notifications](/docs/test-hub/reference/automation/email-and-webhook-notifications).
 - **Access**: **Members** who can see the application and its related records. See [Control application access](#control-application-access).
-- **Security**: **Scan dependencies**. Code and committed-secret checks always run; dependency advisories are optional. See [Run scans and review security findings](/docs/test-hub/reference/coverage-and-security/run-scans-and-review-security-findings).
+- **Security tab**: use **Scan dependencies** there to include dependency advisories. Code and committed-secret checks always run. See [Run scans and review security findings](/docs/test-hub/reference/coverage-and-security/run-scans-and-review-security-findings).
 
 Application tags label the application. Scenario filters and run selection use the tags assigned to individual scenarios. Changing the type or platform does not rewrite authored scenarios; review them after a structural change. A mobile platform cannot change while a build is uploaded.
 

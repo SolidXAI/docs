@@ -31,55 +31,116 @@ Use [Feature testing](/docs/test-hub/reference/feature-testing/plan-a-feature-te
 </Callout>
 
 <DocVideo
-  src="/videos/test-hub/discovery.mp4"
-  poster="/videos/test-hub/discovery-poster.jpg"
+  src="/videos/test-hub/agent-discovery-library-2026-12-17.mp4"
+  poster="/videos/test-hub/agent-discovery-library-2026-12-17-poster.jpg"
   title="Discover test proposals"
   caption="See the agent propose test candidates for review. Check their expected results and prerequisites before selecting them."
 />
 
 ## Discover candidates
 
-Open the application's **Discovery** tab and choose **Discover Scenarios**, or ask the SolidX AI Agent or a coding agent connected through SolidX MCP. A request for the application's main UI and API workflows is a useful starting point.
+Open the application's **Discovery** tab and choose **Discover scenarios**, or ask the SolidX AI Agent or a coding agent connected through SolidX MCP. Discovery opens an agent conversation; it does not start a test run.
 
-Candidates are grouped by **area**: the areas are listed on the left, and the selected area's candidates open as an accordion on the right. The status chips switch between **All**, **Proposed**, and **Authored**. A candidate already covered by an existing scenario is marked as a duplicate.
+For a general request, the agent first asks which areas to investigate. Select the areas in its question and choose **Submit**.
 
-Results are cached for the current commit. Use **Refresh** to ignore the cache and re-run discovery after the source changes. Disconnecting the repository clears its discovery candidates and discovery history; already authored scenarios and past test runs remain available.
+<DocScreenshot src="/img/test-hub/discovery-areas.png" alt="The agent asks which Library Management areas to investigate, with a Submit button." caption="Choose the areas to investigate before the agent proposes tests." width={1180} height={958} maxWidth={560} spacious />
+
+If your request already names an area, the agent can focus on it directly. For example:
+
+> Discover UI and API test scenarios for Books in Library Management. Show the proposals for review; do not author or run them yet.
+
+The agent reads the relevant source and saves proposals to **To review**. If you choose several areas, it investigates them in turn and can present their proposals together in one chat card. Selecting an area chooses where to investigate; selecting proposals chooses which tests to author later.
+
+### Review the agent's proposals
+
+The chat's proposal card includes checkboxes and expandable scenario titles. Open a title to inspect the proposed target, expected result, and other details. Review the selected checkboxes before choosing **Author selected (N)**; proposals can already be selected when the card appears. Saved proposals are also available in the Discovery page, grouped by area, so you can continue reviewing there.
+
+<DocScreenshot src="/img/test-hub/discovery-proposals.png" alt="The agent's proposal card lists selected UI and API scenarios across Books, Orders, and Authors." caption="Review the proposals and adjust the selection before authoring. Open a title to see more detail." width={1264} height={1114} maxWidth={600} spacious />
+
+### Understand the area list
+
+TestHub builds a map of test areas from the connected repository. Areas can therefore appear before any proposals or scenarios exist. **No scenarios yet** lists areas with no discovery entries; its number counts areas, not saved tests. Seeing Books or Authentication here does not mean tests have already been created.
+
+Choose **All areas** to browse proposals together, or an area on the left to focus on it. Search matches area names, scenario names, and target pages or API routes. The status counts reflect the current area and search:
+
+| Filter | What it shows |
+| --- | --- |
+| **To review** | Discovery proposals awaiting a decision or authoring. |
+| **Authored** | Discovery proposals linked to saved scenarios. |
+| **Dismissed** | Proposals you have dismissed. |
+
+The **Discovery** application-tab badge counts proposals waiting for review in visible areas. The **Scenarios** tab counts saved scenarios. These numbers serve different purposes: a scenario created independently of discovery does not automatically become an authored discovery proposal.
+
+Click a candidate row to open its details in a side panel. A candidate that resembles an existing scenario is marked **Similar**; compare the two before authoring.
+
+Use **Suggest scenarios** in an empty area, or **Suggest more scenarios** in an area that already has entries, to ask the agent to investigate that area. To request a fresh pass, open **More discovery actions** and choose **Discover again from scratch**. This sends a request to the agent to ignore cached discovery; it does not delete authored scenarios. Disconnecting the repository clears its discovery candidates and discovery history; already authored scenarios and past test runs remain available.
 
 If no repository is connected, the tab offers **Connect repository** instead of discovery controls. See [Connect source code](/docs/test-hub/reference/applications/connect-source-code).
 
-{/* Screenshot: Discovery areas on the left and a UI and API candidate on the right. */}
+<DocScreenshot src="/img/test-hub/discovery-list-library.png" alt="Library Management Discovery with Orders, Books, and Authors, 17 proposals to review and six authored." caption="Browse proposals by area and status. Area counts change with the current status filter." width={2984} height={1400} spacious />
 
 ## Review before authoring
 
-Open each candidate and check the page or API route, expected result, source-code evidence, and account or data needed to run it. Tick the candidates with a clear expected result. Deselect duplicates and proposals that depend on unavailable roles or data that may change between runs.
+The side panel shows **Why test this**, **Where**, **Steps**, **Found in**, and the agent's confidence. Check the page or API route, expected result, source-code evidence, and account or data needed to run it. Tick the candidates with a clear expected result. Deselect duplicates and proposals that depend on unavailable roles or data that may change between runs.
 
-Selection is kept across areas and filters, so you can tick candidates from several areas and author them together.
+Selection is kept across areas, searches, and status filters, so you can tick candidates from several areas and author them together. Use **Clear** in the selection bar to remove the selection. The drawer's previous and next buttons, or the left and right arrow keys when you are not editing a field, let you review adjacent candidates.
 
-{/* Screenshot: Candidate outline with route, expected result, and source evidence visible. */}
+<DocScreenshot src="/img/test-hub/discovery-candidate-details-library.png" alt="An Orders UI proposal shows its rationale, target route, steps, source evidence, and medium confidence." caption="Inspect the proposed behavior and source evidence before deciding to author it." width={924} height={998} maxWidth={520} spacious />
+
+## Author the selection
+
+From the Discovery page, use either authoring action below:
+
+| Action | Scope |
+| --- | --- |
+| **Author scenario** in the side panel | The open candidate. |
+| **Author N scenarios** in the selection bar | The selected candidates across areas and filters, after confirmation. |
+
+Use the area checkbox to select its eligible candidates; similar candidates are left out of this bulk selection. You can select a similar candidate individually after comparing it with the existing scenario. The agent chat may also offer **Author selected** for its proposals.
 
 <DocVideo
-  src="/videos/test-hub/authoring.mp4"
-  poster="/videos/test-hub/authoring-poster.jpg"
+  src="/videos/test-hub/agent-authoring-library-2026-12-17.mp4"
+  poster="/videos/test-hub/agent-authoring-library-2026-12-17-poster.jpg"
   title="Author the reviewed selection"
   caption="Follow the authoring step after selecting the proposals, then inspect the scenarios saved to the catalog."
 />
 
-## Author the selection
+Use **Dismiss** in a candidate's side panel to remove an unwanted proposal from review. You can add an optional reason in the confirmation dialog. Discovery avoids suggesting that dismissed proposal again. Under **Dismissed**, open it and choose **Bring back** to return it to review.
 
-There are two authoring actions:
+When the agent finishes, the linked proposals appear under **Authored**. Their details show **Authored as** with the saved scenario key. Open **Scenarios** and inspect the saved names, steps, assertions, and secret references. The list refreshes after an agent turn completes and when you return to the browser tab. A coding agent connected through SolidX MCP can also author the reviewed candidates.
 
-| Action | Scope |
-| --- | --- |
-| **Author selected** | Every ticked candidate that is still authorable, across all areas and filters. |
-| **Author all** | Every authorable candidate in the current area, after a confirmation. Candidates flagged as duplicates of existing scenarios are left out. |
-
-You can still author a duplicate individually by ticking it and using **Author selected**.
-
-When the agent finishes, open **Scenarios** and inspect the saved names, steps, assertions, and secret references. A coding agent connected through SolidX MCP can also author the reviewed candidates.
+Authoring can create reusable sign-in setups, record interactions against the live application, and run individual verification tests before saving. These actions can create or change records in the selected test environment. Read the agent's summary for verification results, prerequisites, blocked scenarios, and any test data left behind; use [Configure secrets and sign-in](/docs/test-hub/reference/applications/configure-secrets-and-sign-in) to prepare the test accounts.
 
 <Callout type="warning" title="Selection is not a saved test">
-  A candidate cannot run until it is authored and appears in **Scenarios**. If fewer scenarios were saved than requested, read the agent's response for missing credentials or another blocked prerequisite.
+  Selecting a proposal does not make it a saved test. The agent may verify an in-progress scenario during authoring; it is available in the application's **Scenarios** catalog only after it is saved. If fewer scenarios were saved than requested, read the agent's response for missing credentials, an interaction it could not record, or another blocked prerequisite. The unsaved proposals remain in **To review**; do not assume that everything you selected was authored or passed.
 </Callout>
+
+## Manage areas and find missing tests
+
+Select an area, then open its actions menu beside the area heading:
+
+| Action | Effect |
+| --- | --- |
+| **See what's not tested** | Open the area's checklist of checks identified from the source. |
+| **Rename** | Change the area's name while keeping its contents together. |
+| **Merge into another area** | Move its pages, checks, and scenarios into the chosen area. The dialog warns that this cannot be undone. |
+| **Hide** | Move the area into the **Hidden** section. This does not delete its proposals or scenarios. |
+| **Show again** | Restore a hidden area to the visible list. |
+
+The checklist initially shows missing checks, grouped by page, endpoint, or screen. Choose **Show everything** to include the other statuses, or **Show only what's missing** to narrow it again.
+
+| Checklist status | Meaning |
+| --- | --- |
+| **Missing** | No linked proposal or saved scenario covers the check. |
+| **Proposed** | A discovery proposal addresses it but has not been authored. |
+| **Covered** | A saved scenario is linked to it. This does not mean the scenario has run or passed. |
+| **Doesn't apply** | You excluded the check and recorded a reason. |
+
+For a missing check that is irrelevant to your application, choose **Doesn't apply** and enter the required reason. It stops counting as missing, and discovery avoids proposing it. To reverse this, show everything and choose **Check it again**. Use **Back to scenarios** to leave the checklist.
+
+If the checklist reports authored scenarios **not counted**, open that notice to see which scenarios could not be placed against a page. They remain saved, but the corresponding checks may still appear missing. This checklist maps source behavior to tests; use [Code coverage](/docs/test-hub/reference/coverage-and-security/measure-coverage-and-find-gaps) for the separate coverage workflow.
+
+After a repository sync, a **Last commit** note can list new, changed, and removed surfaces. Areas with changes have a dot beside their name. **Updating after the last sync…** means the map is still catching up with the synced commit.
 
 ## Next: review the saved scenarios
 

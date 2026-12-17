@@ -39,6 +39,13 @@ On a Start from code environment, the preview may need time to start. Review any
 
 <DocScreenshot src="/img/test-hub/feature-code.png" alt="The linked branch, commit, and environment are visible before generating drafts." caption="The linked branch, commit, and environment are visible before generating drafts." width={1172} height={644} />
 
+<DocVideo
+  src="/videos/test-hub/feature-scenarios-2026-12.mp4"
+  poster="/videos/test-hub/feature-scenarios-2026-12-poster.jpg"
+  title="Generate feature scenarios"
+  caption="Link the code target and generate drafts from the saved plan."
+/>
+
 ## Inspect a draft
 
 Expand **In testing**. In **Drafts**, an added scenario shows its steps; an updated scenario shows its changes against the published definition. A retirement shows the existing scenario and retirement reason. Expand step details or the JSON view to inspect arguments.
@@ -62,6 +69,13 @@ Plan-step coverage is different from the application's [route coverage report](/
 Tick drafts and choose **Run selected**, or use **Select all** first. Retirements are not runnable. The feature's **Run history** keeps its executions so you can inspect results against the code and environment used.
 
 Use **Retest** after a code fix: it picks up new commits from the linked target and repeats the last run. Review the commit shown in the header and the new result. If the draft itself is wrong, fix it and run it again. If the application fails the intended check, keep that check and report the defect.
+
+<DocVideo
+  src="/videos/test-hub/feature-test-2026-12.mp4"
+  poster="/videos/test-hub/feature-test-2026-12-poster.jpg"
+  title="Run feature drafts"
+  caption="Select the feature drafts and inspect their run result."
+/>
 
 <Accordions>
   <Accordion title="The agent asks me to sign in">

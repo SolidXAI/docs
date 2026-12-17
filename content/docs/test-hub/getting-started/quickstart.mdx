@@ -6,6 +6,8 @@ icon: rocket
 
 This guide shows how to register an application, author its first scenarios, and inspect a run. Start with a small suite for core actions such as sign-in and record creation. Run those tests before adding more scenarios so you can check that the application URL, credentials, and test account work.
 
+<DocScreenshot src="/img/test-hub/dashboard.png" alt="Test Hub Dashboard showing test activity and recent runs." caption="The Dashboard provides an overview of test activity across applications you can access." width={3018} height={1516} />
+
 ## Before you begin
 
 | Requirement | Why it matters |
@@ -51,7 +53,7 @@ Discovery reads the connected repository. On the application's **Discovery** tab
 Discover UI and API test scenarios for this application's main workflows.
 ```
 
-Candidates are grouped by area, and the status chips switch between **All**, **Proposed**, and **Authored**. Open a candidate to check its page or API route, expected result, source evidence, and the account or data it needs. Deselect duplicates and tests you cannot run with the available accounts and data. Discovery stores proposals for review; it does not create runnable tests.
+Candidates are grouped by area, and the status filters switch between **To review**, **Authored**, and **Dismissed**. Open a candidate to check its page or API route, expected result, source evidence, and the account or data it needs. Deselect duplicates and tests you cannot run with the available accounts and data. Discovery stores proposals for review; it does not create runnable tests.
 
 ## Author the tests
 
