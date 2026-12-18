@@ -1,0 +1,482 @@
+---
+title: solidctl Reference
+icon: "terminal"
+description: Reference for the SolidX CLI (`solidctl`) used to scaffold, build, upgrade, inspect, seed, test, generate, and run agent tasks in a SolidX project.
+---
+
+## CLI Overview
+
+The `solidctl` CLI is the main command-line entry point for working with SolidX projects.
+
+<Callout type="info" title="Mental Model">
+
+`solidctl` is the operational control surface for a SolidX project.
+
+- `Bootstrap commands` create and build the project.
+- `Platform commands` seed metadata and inspect project state.
+- `Development commands` regenerate code and update package versions.
+- `Testing commands` prepare isolated test environments and run scenarios.
+- `Agent commands` run the SolidX AI agent.
+
+It is not limited to scaffolding. It is the primary CLI used across project creation, platform maintenance, code generation, testing, and upgrade workflows.
+
+</Callout>
+
+Run it from your project root:
+
+```bash
+solidctl <command>
+```
+
+For help:
+
+```bash
+# Top-level help
+solidctl --help
+
+# Command-specific help
+solidctl <command> --help
+```
+
+<Callout type="info" title="Info">
+
+This page intentionally documents the most commonly used commands and skips a few internal or less commonly needed ones. In particular, it does **not** document `mcp`, `legacy-migrate`, `local-upgrade`, or `release`.
+
+</Callout>
+
+## Quick Reference
+
+| Command | Description |
+|---|---|
+| [`create-app`](#create-app) | Scaffold a new SolidX project. |
+| [`setup-app`](#setup-app) | Set up an already-bootstrapped SolidX project you've just cloned. |
+| [`build`](#build) | Build the project and set up the Solid CLI. |
+| [`upgrade`](#upgrade) | Upgrade SolidX package dependencies. |
+| [`seed`](#seed) | Install or refresh seeded metadata and platform settings. |
+| [`info`](#info) | Print information about the current project. |
+| [`test`](#test) | Seed test data or run metadata-driven testing scenarios. |
+| [`generate`](#generate) | Generate backend code boilerplate from metadata. |
+| [`agent`](#agent) | Start the SolidX AI agent server or run a single task. |
+
+## Command Families
+
+It can help to group the commands mentally before reading the detailed reference:
+
+- **Bootstrap:** `create-app`, `setup-app`, `build`
+- **Platform lifecycle:** `seed`, `info`
+- **Development workflow:** `generate`, `upgrade`
+- **Testing workflow:** `test`
+- **AI workflow:** `agent`
+
+## Typical Workflow
+
+### First-time setup
+
+```bash
+# Scaffold a new project
+solidctl create-app
+
+# Build the project
+solidctl build
+
+# Seed metadata, settings, and the system user
+solidctl seed
+```
+
+### Cloned an existing project
+
+```bash
+# Install, configure, build, seed, and start in one command
+solidctl setup-app
+```
+
+### Day-to-day development
+
+```bash
+# Regenerate code from metadata
+solidctl generate module
+
+# Build after upgrades or major changes
+solidctl build
+
+# Inspect project information
+solidctl info --detailed
+```
+
+### Testing workflow
+
+```bash
+# Set up test datasource files and databases
+solidctl test data --setup
+
+# Seed test data
+solidctl test data --load
+
+# Run module scenarios
+solidctl test run --module Fees
+```
+
+## create-app
+
+Scaffolds a new SolidX project with:
+
+- `solid-api` for the backend
+- `solid-ui` for the frontend
+
+By default, `create-app` runs interactively. Use `--no-interactive` to skip prompts and rely on flags/defaults instead.
+
+```bash
+solidctl create-app [options]
+```
+
+### Options
+
+| Flag | Default | Description |
+|---|---|---|
+| `--verbose` | - | Show detailed logs during installation |
+| `--no-interactive` | - | Skip all prompts and use defaults or provided flags |
+| `--name <name>` | `my-solid-app` | Project name |
+| `--api-port <port>` | `3000` | Backend API port |
+| `--db-client <client>` | `PostgreSQL` | Database type: `PostgreSQL` or `MSSQL` |
+| `--db-host <host>` | `localhost` | Database host |
+| `--db-port <port>` | `5432` / `1433` | Database port |
+| `--db-name <name>` | `solidx_app_db` | Database name |
+| `--db-username <username>` | `solidx_app_user` | Database username |
+| `--db-password <password>` | `strongpassword` | Database password |
+| `--db-synchronize <yes\|no>` | `Yes` | Auto-sync DB schema |
+| `--ui-port <port>` | `3001` | Frontend port |
+
+### What it does
+
+1. Creates a new project directory.
+2. Scaffolds `solid-api` and `solid-ui`.
+3. Installs dependencies.
+4. Writes environment configuration.
+5. Prints the next commands to run.
+
+### Recommended next steps
+
+```bash
+solidctl build
+solidctl seed
+```
+
+## setup-app
+
+Sets up an **already-bootstrapped** SolidX project you've just cloned — the counterpart to `create-app` for a project that already exists rather than one being scaffolded from scratch. Infers the project name and UI port from `solid-api`/`solid-ui`'s `package.json`, prompts only for the database connection, then installs dependencies, writes `.env`, verifies or creates the database, builds, seeds, and starts the dev servers.
+
+```bash
+solidctl setup-app [options]
+```
+
+### Options
+
+| Flag | Default | Description |
+|---|---|---|
+| `--no-start` | - | Skip starting the dev servers after setup |
+| `--no-interactive` | - | Skip all prompts and use defaults or provided flags |
+| `--verbose` | - | Show detailed logs during installation |
+| `--skip-install` | - | Skip `npm install` for `solid-api` and `solid-ui` |
+| `--skip-build` | - | Skip the build step |
+| `--skip-seed` | - | Skip the seed step |
+| `--force-env` | - | Regenerate `.env` files even if they already exist |
+| `--db-client <client>` | `PostgreSQL` | Database type: `PostgreSQL`, `MySQL`, or `MSSQL` |
+| `--db-host <host>` | `localhost` | Database host |
+| `--db-port <port>` | `5432` / `3306` / `1433` | Database port |
+| `--db-name <name>` | `solidx_app_db` | Database name |
+| `--db-username <username>` | `solidx_app_user` | Database username |
+| `--db-password <password>` | `strongpassword` | Database password |
+
+### What it does
+
+1. Reads project name and UI port from `package.json` — no prompt needed for either.
+2. Writes `solid-api/.env` and `solid-ui/.env`:
+   - If `solid-api/.env` already exists, it's left untouched (pass `--force-env` to regenerate).
+   - If `solid-api/.env.example` exists, its non-secret values are carried over and only the gaps (and the database password) are prompted for.
+   - Otherwise, only the database connection is prompted for. Project-specific settings the template doesn't know about (RabbitMQ, OAuth, SMTP, Redis, etc.) aren't inferred and need to be added manually afterward.
+3. Verifies the database exists, or creates it.
+4. Installs dependencies for `solid-api` and `solid-ui`.
+5. Builds the project and sets up the Solid CLI, same as `solidctl build`.
+6. Seeds metadata, settings, and the system user, same as `solidctl seed`.
+7. Starts the dev servers, same as `solidctl start:dev`, unless `--no-start` was passed.
+
+### Notes
+
+- Requires both `solid-api/package.json` and `solid-ui/package.json` to define a `solidx:dev` script. If either is missing — a project that predates that script — `setup-app` fails fast and names the exact line to add.
+- The API template currently ships only a PostgreSQL driver. Selecting `MySQL` or `MSSQL` still runs setup end to end, but `solid-api` is likely to fail to boot until that's addressed upstream; `setup-app` warns when this happens.
+
+### Examples
+
+```bash
+# From a freshly cloned SolidX project
+solidctl setup-app
+
+# Non-interactive, e.g. in CI
+solidctl setup-app --no-interactive --db-password "$DB_PASSWORD" --no-start
+```
+
+## build
+
+Builds SolidX and sets up the Solid CLI.
+
+```bash
+solidctl build [options]
+```
+
+### Options
+
+| Flag | Description |
+|---|---|
+| `--ui-only` | Build only `solid-ui` and skip the `solid-api` build |
+
+### Notes
+
+- Run this after scaffolding a new project.
+- Run this again after upgrades.
+- Run this if CLI-backed commands are not seeing your latest local code.
+
+## upgrade
+
+Upgrades SolidX dependencies. By default, this upgrades to the latest **beta** pre-release.
+
+```bash
+solidctl upgrade [options]
+```
+
+### Options
+
+| Flag | Description |
+|---|---|
+| `--core` | Upgrade `solid-core` only |
+| `--ui` | Upgrade `solid-ui` only |
+| `--code-builder` | Upgrade `solid-code-builder` only |
+| `--dry-run` | Show commands without executing |
+| `--stable` | Upgrade to the latest stable release instead of beta |
+| `--tag <tag>` | Install a specific pre-release tag such as `alpha` or `rc` |
+
+### Examples
+
+```bash
+# Upgrade everything to latest beta
+solidctl upgrade
+
+# Upgrade only solid-core
+solidctl upgrade --core
+
+# Upgrade only solid-ui
+solidctl upgrade --ui
+
+# Upgrade only solid-code-builder
+solidctl upgrade --code-builder
+
+# Upgrade to latest stable
+solidctl upgrade --stable
+
+# Upgrade to a specific pre-release track
+solidctl upgrade --tag alpha
+
+# Preview without changing anything
+solidctl upgrade --dry-run
+```
+
+### Recommended follow-up
+
+After upgrading, run:
+
+```bash
+solidctl build
+```
+
+## seed
+
+Seeds metadata and platform-level data into the application.
+
+```bash
+solidctl seed [options]
+```
+
+### Options
+
+| Flag | Default | Description |
+|---|---|---|
+| `-m, --modules-to-seed [module names]` | all modules | Comma-separated list of module names to seed |
+| `-s, --seeder [seeder name]` | `ModuleMetadataSeederService` | Seeder to run |
+| `--prune` | - | Remove metadata that is no longer present in JSON |
+
+### When to use it
+
+- After initial project setup
+- After changing metadata JSON files
+- After upgrades that introduce new platform metadata
+
+### Examples
+
+```bash
+# Seed everything
+solidctl seed
+
+# Seed only selected modules
+solidctl seed --modules-to-seed Fees,Onboarding
+
+# Seed and prune removed metadata
+solidctl seed --prune
+```
+
+## info
+
+Prints information about the consuming project.
+
+```bash
+solidctl info [options]
+```
+
+### Options
+
+| Flag | Description |
+|---|---|
+| `-d, --detailed` | Print more details about the consuming project |
+
+Use this when debugging project configuration, versions, or runtime setup.
+
+## test
+
+The `test` command has two main areas:
+
+- `test data` for test data and datasource lifecycle tasks
+- `test run` for scenario execution
+
+For the broader testing architecture, vocabulary, and workflow, see [Testing](/docs/solidx/developer-docs/testing).
+
+```bash
+solidctl test [command]
+```
+
+### test data
+
+Seeds test data from metadata or manages test datasource setup and teardown.
+
+```bash
+solidctl test data [options]
+```
+
+#### Options
+
+| Flag | Description |
+|---|---|
+| `--load` | Seed test data from `testing.data` sections |
+| `--setup` | Create a new `.env.<dbRunName>` and test datasource manifest |
+| `--teardown` | Delete the test datasource env/manifest and drop test databases |
+| `--modules-to-test [module names]` | Comma-separated list of module names to test; defaults to all modules |
+
+#### Examples
+
+```bash
+# Set up test environment
+solidctl test data --setup
+
+# Load all test data
+solidctl test data --load
+
+# Load only selected modules
+solidctl test data --load --modules-to-test Fees,Onboarding
+
+# Tear down test environment
+solidctl test data --teardown
+```
+
+### test run
+
+Runs testing scenarios from module metadata.
+
+```bash
+solidctl test run [options]
+```
+
+#### Options
+
+| Flag | Description |
+|---|---|
+| `-m, --module [module name]` | Module name to load metadata from |
+| `--scenario-ids [ids]` | Comma-separated list of scenario ids to run |
+| `--include-tags [tags]` | Comma-separated list of tags; scenario must include all |
+| `--skip-scenario-ids [ids]` | Comma-separated list of scenario ids to skip |
+| `--reporter [name]` | Reporter name; currently `console` |
+| `--list-specs [true\|false]` | List registered test specs and exit |
+| `--print-api-logs [true\|false]` | Print full API request/response logs for `api.request` steps |
+| `--api-base-url [url]` | API base URL; defaults to `process.env.BASE_URL` |
+| `--ui-base-url [url]` | UI base URL; defaults to `process.env.FRONTEND_BASE_URL` |
+| `--headless [true\|false]` | Run UI browser in headless mode; default `true` |
+| `--ui-timeout-ms [number]` | Default wait for UI steps in ms; defaults to `process.env.UI_TIMEOUT_MS`, then the `uiTestDefaultTimeoutMs` setting, then `30000`. See [Timeouts and Waiting](/docs/solidx/developer-docs/testing/timeouts) |
+| `--ui-navigation-timeout-ms [number]` | Default wait for `ui.goto` in ms; defaults to `process.env.UI_NAVIGATION_TIMEOUT_MS`, then the `uiTestNavigationTimeoutMs` setting, then `--ui-timeout-ms` |
+| `--timeout-ms [number]` | Default scenario timeout in milliseconds |
+| `--retries [number]` | Default scenario retries |
+
+#### Examples
+
+```bash
+# Run all scenarios for a module
+solidctl test run --module Fees
+
+# Run specific scenarios
+solidctl test run --module Fees --scenario-ids sc-001,sc-002
+
+# Run tagged scenarios only
+solidctl test run --module Fees --include-tags smoke
+
+# Run with visible browser and verbose API logs
+solidctl test run --module Fees --headless false --print-api-logs true
+
+# List registered specs
+solidctl test run --module Fees --list-specs true
+```
+
+## generate
+
+Generates code boilerplate from model metadata configurations.
+
+```bash
+solidctl generate [command]
+```
+
+### Subcommands
+
+| Subcommand | Description |
+|---|---|
+| `model` | Generate code for a single model and its related models |
+| `module` | Generate code for an entire module; this is the recommended path |
+
+### Guidance
+
+- Prefer `generate module` for most workflows.
+- Use `generate model` when you want a smaller, targeted refresh.
+- This command is about metadata-driven code generation, primarily for generated backend structure.
+
+For a deeper explanation of generated structure and the surrounding conventions, see [Code Generation](/docs/solidx/developer-docs/extending/code-generation).
+
+## agent
+
+Runs the SolidX AI agent.
+
+```bash
+solidctl agent [command]
+```
+
+### Subcommands
+
+| Subcommand | Description |
+|---|---|
+| `start` | Start the AI agent server |
+| `run <task>` | Run a single agent task |
+
+### Examples
+
+```bash
+# Show help for the agent command
+solidctl agent --help
+
+# Show help for starting the agent server
+solidctl agent start --help
+
+# Run a single task
+solidctl agent run "summarise project metadata"
+```

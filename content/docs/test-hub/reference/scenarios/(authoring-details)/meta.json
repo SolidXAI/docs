@@ -1,0 +1,10 @@
+{
+  "title": "Authoring details",
+  "icon": "notebook-pen",
+  "defaultOpen": false,
+  "pages": [
+    "write-ui-scenarios",
+    "write-api-scenarios",
+    "dependencies-and-sessions"
+  ]
+}

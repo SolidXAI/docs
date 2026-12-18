@@ -1,0 +1,49 @@
+---
+title: Installation
+icon: "download"
+description: Overview of how to initialize a SolidX project with `solidctl create-app`, with links to the full step-by-step tutorial.
+summary: Explains how `solidctl create-app` initializes a SolidX workspace and links to the current setup guides.
+---
+
+## Project Bootstrap
+
+SolidX installation starts by bootstrapping a new project with [`solidctl create-app`](https://www.npmjs.com/package/@solidxai/solidctl).
+
+<Callout type="info" title="Mental Model">
+
+Installing SolidX is a project bootstrap step, not a library-install step.
+
+- `create-app` scaffolds a complete SolidX application workspace.
+- That workspace contains both `solid-api` and `solid-ui`.
+- You then build the project, seed metadata, and continue into development from there.
+
+The key point is that SolidX creates a working project skeleton, not just a dependency added to an existing folder.
+
+</Callout>
+
+## Bootstrap Flow
+
+Run the command below to initialize your SolidX project:
+
+```bash
+solidctl create-app
+```
+
+<Steps>
+  <Step>
+    Run `solidctl create-app` and supply the required project, database, and runtime configuration values.
+  </Step>
+  <Step>
+    The command scaffolds both `solid-api` backend and `solid-ui` frontend inside a single SolidX workspace.
+  </Step>
+  <Step>
+    After scaffolding, start the generated project, validate the admin UI and API surfaces, and then move into application-specific modeling and extension work.
+  </Step>
+</Steps>
+
+## Step-By-Step Tutorial
+
+For complete step-by-step installation guidance, including environment setup and configuration, follow the dedicated tutorial:
+
+- [Quick Start](/docs/solidx/quick-start)
+- [Todo App with SolidX](/docs/solidx/tutorial/todo-app)

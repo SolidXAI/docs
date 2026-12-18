@@ -1,0 +1,160 @@
+---
+title: Run scans and review security findings
+description: Scan application source or a mobile build, investigate findings, and compare reports.
+icon: shield-alert
+---
+
+import { ScanLine, ShieldAlert, FileDown } from 'lucide-react';
+
+The application's **Security** tab brings scan results, finding details, and remediation actions into one report. Source scans inspect the connected repository. Mobile applications can also show reports for an uploaded app build.
+
+A completed scan describes the code or build it checked at that time. Before acting on a report, check its branch and commit, or its build file and version, against the application you intend to review.
+
+<Cards>
+  <Card icon={<ScanLine />} title="Start a Scan" href="#prepare-and-start-a-scan">
+    Prepare the repository and request a scan through the agent.
+  </Card>
+  <Card icon={<ShieldAlert />} title="Review Findings" href="#investigate-a-finding">
+    Inspect evidence, affected locations, and remediation options.
+  </Card>
+  <Card icon={<FileDown />} title="Compare and Export" href="#compare-scans-and-download-a-report">
+    Review changes between scans and download the displayed report.
+  </Card>
+</Cards>
+
+<DocVideo
+  src="/videos/test-hub/security-scan-v3.mp4"
+  poster="/videos/test-hub/security-scan-v3-poster.jpg"
+  title="Review a security scan"
+  caption="See the scan summary and findings in the Security tab. Use the instructions below to check scope and investigate individual findings."
+/>
+
+## Prepare and start a scan
+
+For a source scan, connect the repository on **Source Code** and wait for its clone status to become ready. Choose **Sync** to bring newer source changes into the clone before scanning.
+
+Open **Security → Run Security Scan**. This opens a dialog with prompts you can **Send** to the SolidX Agent or **Copy** into a coding agent connected through SolidX MCP. Sending a prompt requests the scan; opening the dialog alone does not start one.
+
+<Tabs defaultValue="source">
+  <TabItem value="source" label="Source scan">
+    Use the application's named scan prompt. For example:
+
+    ```text
+    Run a security scan on the My Application application in Test Hub.
+    ```
+
+    Replace My Application with the registered application name. The agent runs the scan against the connected source and saves the report for the Security tab.
+  </TabItem>
+  <TabItem value="dependencies" label="Include dependencies">
+    Dependency scanning is off by default. To include it for one scan, use the optional prompt in the dialog:
+
+    ```text
+    Run a security scan on the My Application application in Test Hub, and include dependency scanning.
+    ```
+
+    To enable it for subsequent scans, turn on **Application → Security → Scan dependencies** and save the application. This checks dependencies against known-vulnerable versions. Source-code and committed-secret checks do not require this switch.
+  </TabItem>
+</Tabs>
+
+If the in-portal agent is unavailable, copy the prompt into a connected MCP client. See [Use Test Hub through SolidX MCP](/docs/test-hub/getting-started/solidx-mcp) for connection setup.
+
+<Callout type="info" title="While the scan runs">
+
+While a scan is queued or running, the tab shows its state. If an earlier report exists, its counts remain visible with a notice identifying them as results from the previous scan. Read the new result after execution finishes.
+
+</Callout>
+
+{/* Screenshot: Run Security Scan dialog showing the normal scan prompt, optional dependency prompt, and Send/Copy controls. */}
+
+## Read the summary and scan scope
+
+The summary includes **Critical**, **High**, **Total findings**, **Areas checked**, and **Last scanned**. Use these counts to locate issues, then inspect the scope of the scan before interpreting the result.
+
+**Where to look** summarizes the report's areas. Open an area to inspect its findings, or read the reason it was not checked. Available areas depend on the scan target and the checks that ran.
+
+| Report detail | How to use it |
+| --- | --- |
+| Branch and commit | Confirm which revision the source findings describe. Sync and rescan after changing the code. |
+| Areas checked | Distinguish a completed check with no findings from a check that did not run. |
+| Skipped or failed checks | Read the reason and any **How to get this checked** instructions. |
+| Severity distribution | Narrow the findings by severity, then open the relevant area. |
+| Coverage notes | Check for source or languages that the scan could not fully assess. |
+
+<Callout type="warning" title="Zero findings does not mean every area was checked">
+  Disabled dependency scanning, an unavailable engine, or incomplete language coverage can leave part of the application unassessed. A successful scan status is not proof that the application has no vulnerabilities.
+</Callout>
+
+{/* Screenshot: Summary cards and Where to look, with a checked area and an unchecked area visible. */}
+
+<DocScreenshot src="/img/test-hub/security-summary.png" alt="Check finding counts and the areas examined before interpreting a scan." caption="Check finding counts and the areas examined before interpreting a scan." width={2974} height={1480} />
+
+## Investigate a finding
+
+Open an area, use its severity filters, and expand a finding. Review the information available for that finding:
+
+- The issue description and affected repository path, line, or package.
+- A code snippet when the finding includes one.
+- Advisory references, vulnerability identifiers, affected versions, and a fixed version when reported.
+- Confidence or scope notes that qualify the result.
+
+<Accordions type="single" collapsible>
+<Accordion title="Read dependency locations">
+
+For dependency findings, a repository link points to the manifest or lockfile rather than the application's vulnerable call site. Check the dependency path to see whether the package is direct or introduced through another package.
+
+</Accordion>
+</Accordions>
+
+Severity helps prioritize review. Read the explanation and available evidence to decide how the issue applies to your deployment. Some findings also appear under impact or OWASP groupings; these organize the report and do not establish compliance.
+
+{/* Screenshot: Expanded finding showing its affected location, explanation, references, and actions. */}
+
+### Review dependency upgrades
+
+The **Dependencies** area can include a **What to upgrade** worklist. Use it to identify affected packages and the versions or parent dependencies that need attention.
+
+A reported fixed version is an upgrade candidate. Check compatibility, update the dependency and lockfile, and verify the application before adopting it. If the report says no fixed or unaffected version is available, investigate mitigations rather than choosing an invented version.
+
+### Ask for a suggested fix
+
+Choose **Suggest fix** on a finding to open an agent request for that specific issue. The request carries its scan and finding context, so repeated issue titles can still be distinguished.
+
+The response depends on the finding: a source-code patch, a dependency upgrade plan, or remediation steps for an exposed secret. Source-based suggestions need a ready repository clone. Review the proposed change and verification steps before applying it; choosing **Suggest fix** does not itself apply a repository patch.
+
+After changing source, sync the repository and run another scan. For build findings, produce and upload a new build before rescanning it.
+
+<DocScreenshot src="/img/test-hub/security-finding.png" alt="An expanded finding shows its severity, source location, and explanation." caption="An expanded finding shows its severity, source location, and explanation." width={2964} height={1118} />
+
+## Ignore or restore a finding
+
+Use **Ignore this finding** only after reviewing the evidence and deciding why it should be excluded. Enter the reason and choose **Confirm**. Ignoring records an exclusion; it does not fix the underlying issue.
+
+Ignored findings are excluded from the normal report counts and lists. Choose **Show ignored** to include them in the report view. An ignored finding shows its reason and an **Un-ignore** action to restore it to normal reporting.
+
+<Callout type="warning" title="An exposed credential needs remediation">
+  Rotate or revoke it in the service that issued it, then remove it from the source or build. Deleting the value from a file or ignoring the finding does not revoke the credential.
+</Callout>
+
+{/* Screenshot: Ignore control with a reason, plus an ignored finding with Un-ignore available. */}
+
+## Compare scans and download a report
+
+When a comparable earlier scan exists, **Since the last scan** separates new, resolved, and unchanged findings. Read any **Not compared** notes: an area omitted from the new scan must not be mistaken for resolved findings.
+
+Expand **Scan runs** to inspect history and open an available report. Source history offers **Include PR scans**. When viewing an older report, **View latest scan** returns to the current one.
+
+Choose **Download report** to export the displayed scan as a PDF. The button shows **Preparing…** while the file is generated. The export follows the current source/build view and whether ignored findings are included. It is a report for that scan, rather than a live assessment of later code changes.
+
+{/* Screenshot: Since the last scan comparison and Scan runs history with a report selected. */}
+
+## Review a mobile app build
+
+For a mobile application, **Source code** and **App build** show different scan targets. Upload a build on the **Application** tab before requesting a build scan. A mobile application with no repository can still have its uploaded build scanned.
+
+Check the build's filename, version, platform, and build type in the report. When a newer build is uploaded, the tab can warn that the displayed report belongs to an older build or that the current build has not been scanned.
+
+Build findings can include configuration and embedded-secret issues. Debug, development, and Simulator builds carry different expectations from release builds; review the build-type and scope notes before treating a test-build setting as a release defect. A build scan does not establish that the application's source or dependencies were checked.
+
+{/* Screenshot: Mobile Security tab with Source code/App build switch and the scanned build's identity. */}
+
+For scans triggered by pull requests and repository merge requirements, see [PR scans and merge checks](/docs/test-hub/reference/automation/pr-scans-and-merge-checks). Use [UI scenarios](/docs/test-hub/reference/scenarios/write-ui-scenarios) and [API scenarios](/docs/test-hub/reference/scenarios/write-api-scenarios) to verify application behavior alongside source and build findings.

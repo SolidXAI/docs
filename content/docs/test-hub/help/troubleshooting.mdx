@@ -1,0 +1,45 @@
+---
+title: Troubleshooting
+description: Diagnose setup, discovery, document, and run failures.
+icon: life-buoy
+---
+
+Check the target URL or mobile device, project services, and test account before changing a failed scenario. Connection or sign-in failures can prevent the scenario from reaching the action it was meant to test.
+
+<Accordions type="single">
+  <Accordion title="A teammate cannot see an application">
+    Check their Test Hub role and **Application → Access → Members**. Non-admin users need membership to see an application and its related records. Selecting them under **Notifications → Users** does not grant access.
+  </Accordion>
+  <Accordion title="The application URL cannot be reached">
+    Open the configured **Frontend URL** and **API Base URL** from the runner's environment. A web application needs at least one of them. A local address works only when the runner can reach the same machine and port.
+  </Accordion>
+  <Accordion title="The SolidX AI Agent is disconnected">
+    Confirm `solidctl agent start` is running and the configured agent service responds. Restart the affected SolidX service after changing agent settings. If panel sign-in fails, check that the SolidX API key is active for this project.
+  </Accordion>
+  <Accordion title="The coding agent cannot see SolidX MCP tools">
+    Run `solidctl mcp install` in the intended project and restart the coding agent. Confirm that the project services are running and that the agent loaded the server for the correct project.
+  </Accordion>
+  <Accordion title="Discovery asks for a repository">
+    Discovery reads the connected source. Connect the repository on **Source Code** and wait for its clone to finish. Use **Refresh** on **Discovery** after the source changes.
+  </Accordion>
+  <Accordion title="Discovery has proposals, but Scenarios is empty">
+    Proposals are not saved tests. Tick candidates and use **Author selected**, or use **Author all** for one area. If only some scenarios appear, read the agent's response for missing credentials or other prerequisites.
+  </Accordion>
+  <Accordion title="An uploaded document is stuck or failed">
+    PDF and Word conversion runs on the server. If conversion is unavailable, the **Documents** tab offers **Retry setup**. A failed document has a **Retry** action and its error. Markdown, text, JSON, and YAML do not need PDF/Word conversion.
+  </Accordion>
+  <Accordion title="Agent files are not shown">
+    Agent files require a connected repository and a finished clone. Connect it on **Source Code**, wait for the clone, then return to **Documents**. Use **Find another file in the repository** if the file is not suggested.
+  </Accordion>
+  <Accordion title="A mobile run cannot start">
+    Choose a device in the Start Run dialog. Android phones need USB debugging and authorization; iPhones must be unlocked and trusted. Upload the matching build if the app is not already installed. The first iOS run on a Mac can take several minutes while WebDriverAgent builds.
+  </Accordion>
+  <Accordion title="A run has failed or not-executed cases">
+    Open the first failed scenario and inspect its step and captured artifacts. Confirm that the runner could reach and sign in to the application. **Not executed** means the test never ran; check earlier failures, dependencies, and the stop-on-first-failure setting.
+  </Accordion>
+  <Accordion title="A run has no video">
+    Check **Record video** in **Test Hub Settings**. With **Keep videos of passing runs** off, a video is kept only when a UI scenario fails. An API-only run has no video. Artifact retention may also have removed a previously kept video.
+  </Accordion>
+</Accordions>
+
+{/* Screenshot: Failed run with the first failing step and error detail; conceal credentials and private URLs. */}

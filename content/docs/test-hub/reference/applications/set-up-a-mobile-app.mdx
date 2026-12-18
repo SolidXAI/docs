@@ -1,0 +1,96 @@
+---
+title: Set up a mobile app
+description: Configure an Android or iOS application, its build, and the device used for testing.
+icon: smartphone
+---
+
+Choose **Mobile** as the application type in the wizard or on the **Application** tab. Mobile scenarios interact with a native application on an emulator, simulator, or connected phone. A mobile browser viewport is a separate option for web applications.
+
+## Prepare the test machine
+
+<Callout type="info" title="Connect devices to the test machine">
+
+Devices and platform tools must be available on the machine running Test Hub. A phone connected only to your browser's computer is not available to a Test Hub server on another machine.
+
+</Callout>
+
+<Tabs defaultValue="android">
+<TabItem value="android" label="Android">
+
+**Android emulator**
+
+Android SDK platform tools and emulator tools, with an existing Android Virtual Device (AVD).
+
+**Android phone**
+
+A USB connection to the test machine, USB debugging enabled and authorized, and an awake, unlocked screen.
+
+</TabItem>
+<TabItem value="ios" label="iOS">
+
+**iOS Simulator**
+
+A Mac with Xcode selected, an installed iOS Simulator runtime, and an available simulator.
+
+**iPhone**
+
+A Mac with Xcode, a USB-connected and paired iPhone, Developer Mode enabled, and an unlocked screen. The Mac also needs an Apple Development signing identity for WebDriverAgent.
+
+</TabItem>
+</Tabs>
+
+Mobile automation uses Appium. Test Hub checks the configured Appium service and can start a local service when needed. Starting a run can still fail if the required tools or automation driver are unavailable; resolve the reported setup error before retrying.
+
+## Choose the platform and app source
+
+Select **Android** or **iOS**, then choose where the app comes from:
+
+| Source | What to provide |
+| --- | --- |
+| **Upload a build** | An Android `.apk`, a `.zip` containing an iOS Simulator `.app`, or a signed iPhone `.ipa`, depending on the target device. |
+| **Already installed** | The Android **Package** name or iOS **Bundle id** of an application installed on the selected device. |
+
+An uploaded build supplies the package or bundle identifier. Simulator and iPhone builds occupy separate upload slots; a Simulator build cannot run on an iPhone. Export an iPhone Development or Ad Hoc build whose provisioning profile includes the device.
+
+The platform is locked while a build is uploaded. Remove the uploaded builds before switching platforms.
+
+The wizard can hold an APK or Simulator build for upload after creation. Add an iPhone `.ipa` on the saved application's **Application** tab, or in **Start Run** when using **Upload a build**. Saved applications also accept replacement APK and Simulator builds in those places. Uploading a replacement changes the application's current build for subsequent runs too. Build uploads and removals take effect separately from **Save changes**.
+
+{/* Screenshot: Mobile app section showing Platform, app source, and separate Simulator and iPhone build fields. */}
+
+<Callout type="warning" title="An installed app and an uploaded build are different configurations">
+  With **Upload a build** selected, the backend requires the build for the chosen target. An iPhone run needs the `.ipa`; uploading only a Simulator `.zip` is insufficient. To use an app already on the phone without uploading its build, choose **Already installed** and enter its bundle id.
+</Callout>
+
+## Select a device and start a run
+
+Choose **Start Run**. Use **Device** for Android or **Simulator or iPhone** for iOS, then select the target. **Refresh** rescans devices attached to the test machine. Unavailable devices show a reason, such as an unauthorized connection or disabled Developer Mode.
+
+For an emulator or Simulator, the dialog offers **Show the emulator window** or **Show the Simulator window**. Test Hub can start a stopped virtual device for the run. Turning off the window option does not close a window that was already open. Physical phones stay connected and unlocked; Test Hub does not start or shut down an iPhone.
+
+The first iOS run may need to build WebDriverAgent and can take several minutes. An iPhone additionally needs working code signing on the Mac, even when the application itself is already installed.
+
+Review the scenarios and any build or clean-start errors before choosing **Run**. A device already in use by a run or authoring session cannot be reserved for another one.
+
+{/* Screenshot: Device picker with a virtual device and USB phone, plus a device-readiness message. */}
+
+## Understand clean starts
+
+Installing a build for a run and resetting application data between scenarios are separate operations. The scenario's session settings and launch steps determine when a clean start is needed.
+
+| Target | Clean-start behavior |
+| --- | --- |
+| **Android** | Clears the application's data. A clean start does not require reinstalling the APK. |
+| **iOS Simulator** | Removes and reinstalls the app from the uploaded build, or a copy of the installed Simulator app when available. |
+| **iPhone with a build** | Removes and reinstalls the uploaded `.ipa`. |
+| **iPhone without a build** | Requires a reset scenario when the selected scenarios need a clean start. It must return the app to its signed-out starting state. |
+
+A reset scenario is a setup definition marked `"reset": true`; it is not counted as a test result. Ask the authoring agent to configure and validate it for the app's actual navigation. Without a reinstallable build or the required reset setup, a scenario needing a clean start cannot run. Reinstalling or clearing local app data does not reset records stored on the app's server.
+
+Browser session restoration uses saved browser state. Mobile restoration may instead relaunch the app and replay prerequisite steps; do not apply the browser-cookie explanation to native apps. See [Dependencies and sessions](/docs/test-hub/reference/scenarios/dependencies-and-sessions) for browser configuration.
+
+## Device defaults
+
+Test Hub **Settings** provides a default Android emulator and iOS Simulator. Authoring prefers these virtual-device defaults unless a device is specified. Runs can use the application's saved device or a default when no override is supplied; review the selected device in **Start Run**.
+
+Settings also provides default Appium capabilities. Keep the uploaded build aligned with the application version the scenarios were authored against, and rerun affected scenarios after replacing it.

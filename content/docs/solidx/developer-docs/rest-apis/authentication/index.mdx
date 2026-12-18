@@ -1,0 +1,44 @@
+---
+description: This section elaborates on the authentication APIs provided for the different authentication providers.
+title: Authentication
+icon: "lock"
+summary: Covers password, OTP, and OAuth-based authentication flows and the API surfaces associated with each provider.
+---
+
+import { KeyRound, Smartphone, ShieldCheck } from 'lucide-react';
+
+<Callout type="info" title="Mental Model">
+
+Authentication providers in SolidX are different entry paths into the same platform session model. The provider changes how identity is verified, but the goal stays the same: establish a trusted user session that the rest of the platform can authorize.
+
+- Password is the standard username-and-password flow.
+- OTP is useful when short-lived verification is preferred.
+- OAuth is useful when identity should be delegated to an external provider.
+
+These are alternative authentication strategies for the same secured application surface.
+
+</Callout>
+
+<Callout type="note" title="Extending Login">
+
+Need to run a custom check during login - for example, confirming a user is still active
+in an external system? See
+[Login Extension Providers](/docs/solidx/developer-docs/extending/backend-customization/login-extension-providers).
+
+</Callout>
+
+## Authentication Providers
+
+SolidX supports the below authentication providers:
+
+<Cards>
+  <Card icon={<KeyRound />} title="Password" href="/docs/solidx/developer-docs/rest-apis/authentication/password-authentication">
+    The default provider for username-and-password login flows.
+  </Card>
+  <Card icon={<Smartphone />} title="OTP" href="/docs/solidx/developer-docs/rest-apis/authentication/otp-authentication">
+    Useful when authentication should rely on short-lived verification codes.
+  </Card>
+  <Card icon={<ShieldCheck />} title="OAuth" href="/docs/solidx/developer-docs/rest-apis/authentication/oauth-authentication">
+    Delegates identity to an external provider. The current documentation covers the supported OAuth provider flows.
+  </Card>
+</Cards>

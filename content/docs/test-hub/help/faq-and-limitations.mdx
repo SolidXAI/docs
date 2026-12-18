@@ -1,0 +1,35 @@
+---
+title: FAQ and limitations
+description: Answers to common Test Hub questions.
+icon: message-circle-question
+---
+
+<Accordions type="single">
+  <Accordion title="Can Test Hub test an application built outside SolidX?">
+    Yes. For a web application, choose **Non-SolidX** and enter a **Frontend URL** and/or **API Base URL**. For a mobile application, upload a build or name the installed package or bundle id. The runner still needs network access, a device where relevant, and any required test credentials.
+  </Accordion>
+  <Accordion title="Are Discovery proposals runnable tests?">
+    No. Review and author the proposals first. Saved tests appear in **Scenarios**; proposals remain in **Discovery**.
+  </Accordion>
+  <Accordion title="Do I need a repository?">
+    Not to run authored scenarios, but discovery, agent files, code coverage, and source-based security scans read the connected repository.
+  </Accordion>
+  <Accordion title="Can I use a coding agent instead of the in-portal agent?">
+    Yes. Connect the coding agent to the project's SolidX MCP server. Test Hub tools are part of that server; there is no separate Test Hub MCP server.
+  </Accordion>
+  <Accordion title="Does a passing run prove the entire application works?">
+    No. It reports the scenarios that ran in that environment. Review untested features separately.
+  </Accordion>
+  <Accordion title="Can Test Hub run against localhost?">
+    Yes, when the runner can reach that same machine and port. A remotely hosted runner cannot use your laptop's localhost address directly.
+  </Accordion>
+  <Accordion title="Does Test Hub keep videos of passing runs?">
+    Only when both **Record video** and **Keep videos of passing runs** are on. Recording is on by default, but keeping passing-run videos is off by default. An API-only run has no video. Retention settings decide how long a kept video stays.
+  </Accordion>
+  <Accordion title="What happens to scenarios in a deleted group?">
+    They move to **Ungrouped**. Their steps, tags, and past run results are kept.
+  </Accordion>
+  <Accordion title="Why were later scenarios not executed?">
+    Either the run stopped at an earlier failure, or a scenario was skipped because a scenario it depends on failed. Check the stop-on-first-failure setting and the failed scenario's dependency list.
+  </Accordion>
+</Accordions>

@@ -1,0 +1,54 @@
+---
+title: Organize scenario groups
+description: Group related scenarios, move tests, and select a workflow for a run.
+icon: folder-tree
+---
+
+Once [saved scenarios have been reviewed](/docs/test-hub/reference/scenarios/manage-and-refine-scenarios), use groups to organize them by feature or workflow, such as Authentication, Ticket creation, or Reports. A group can contain UI and API scenarios together. Each scenario belongs to one group, or appears under **Ungrouped** when no group is assigned.
+
+Groups organize the catalog. Tags provide another way to select scenarios across groups, while [dependencies](/docs/test-hub/reference/scenarios/dependencies-and-sessions) define prerequisites and session reuse.
+
+## Create a group
+
+Open the application's **Scenarios** tab and choose **New group** in the toolbar. Enter a name and choose **Create group**. Names must be unique within the application, ignoring capitalization.
+
+The new group starts empty. Drag existing scenarios into it, change a scenario's **Group** on its detail page, or ask the agent to author scenarios into the named group.
+
+```text
+Author the reviewed sign-in scenarios for this application into the Authentication group.
+```
+
+{/* Screenshot: Scenarios toolbar with New group and the group-name dialog. */}
+
+## Move and reorder scenarios
+
+Drag a scenario row to a group header to move it into that group. Drop it above or below another scenario to position it within the list. You can also open the scenario and change **Group** under **Scenario details**; the property saves when changed.
+
+<Callout type="info" title="Grouping does not define prerequisites">
+  Moving a scenario does not configure browser authentication or make another scenario its prerequisite. Use `dependsOn` or `restoreFrom` when execution requires another scenario to pass first.
+</Callout>
+
+{/* Screenshot: A scenario being dragged into another group, with the drop target highlighted. */}
+
+## Filter and select a group
+
+Use **Group** in the toolbar to show one or more groups. Combine it with search, type, priority, or tag filters to find a smaller set. Collapse a group using the arrow beside its name without removing its scenarios.
+
+The checkbox beside a group name selects the scenarios currently shown in that group. When filters are active, hidden scenarios are not added by that checkbox. Review the selected count, then choose **Start Run**. Required prerequisite scenarios are included automatically; see [Run a test suite](/docs/test-hub/reference/test-runs/run-a-test-suite).
+
+The rows-per-page control keeps groups together. A page can exceed the selected row count rather than split a group.
+
+{/* Screenshot: Group filter and a selected group with its selected-scenario count. */}
+
+## Rename or delete a group
+
+Open the three-dot menu in the group header and choose **Rename group** or **Delete group**.
+
+| Action | Result |
+| --- | --- |
+| **Rename group** | Changes the group name without replacing its scenarios. The name must remain unique within the application. |
+| **Delete group** | Moves its scenarios to **Ungrouped**. Their definitions, tags, and run history are kept. |
+
+Deleting a group does not delete its scenarios. To remove scenarios themselves, select them in the catalog and use **Delete**, or open a scenario and choose **Delete**. Review the confirmation before proceeding.
+
+To execute a group or selected scenarios, continue with [Run a test suite](/docs/test-hub/reference/test-runs/run-a-test-suite).

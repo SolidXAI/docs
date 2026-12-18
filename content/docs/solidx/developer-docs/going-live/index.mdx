@@ -1,0 +1,52 @@
+---
+title: Going Live
+icon: "rocket"
+description: Guidance on deploying SolidX applications to production environments.
+summary: This section provides guidance on deploying SolidX applications to production environments, covering various deployment strategies, configuration steps, and best practices for taking your application from development to live production use.
+---
+
+import { Box, Cloud, PackageOpen, Server } from 'lucide-react';
+
+<Callout type="info" title="Mental Model">
+
+Going live with SolidX is about making a working full-stack application repeatable, secure, and operable in a real environment.
+
+- You are deploying both the backend and frontend parts of the application.
+- You are also carrying across environment configuration, database access, networking, and operational controls.
+- The right deployment path depends more on your infrastructure model and team workflow than on SolidX itself.
+
+These guides are not prescribing one "correct" production shape. They help you choose the deployment model that fits your hosting and operations posture.
+
+</Callout>
+
+This section covers the main production deployment shapes used with SolidX, from traditional virtual machines to container-based platforms.
+
+## Deployment Paths
+
+<Cards>
+  <Card icon={<PackageOpen />} title="Solid App Template" href="/docs/solidx/developer-docs/going-live/solid-app-template">
+    Start from the generated `create-solid-app` project shape and choose between a manual runtime or Docker-based deployment.
+  </Card>
+  <Card icon={<Server />} title="Virtual Machine" href="/docs/solidx/developer-docs/going-live/deploying-to-vm">
+    Deploy on a traditional VM with direct control over the host, process management, Nginx, SSL, and runtime operations.
+  </Card>
+  <Card icon={<Cloud />} title="Amazon ECS" href="/docs/solidx/developer-docs/going-live/deploying-to-ecs">
+    Run SolidX on AWS Fargate using containers, ECR, task definitions, services, and load balancing.
+  </Card>
+  <Card icon={<Box />} title="Docker" href="/docs/solidx/developer-docs/going-live/deploying-to-docker">
+    Containerize the application for a reproducible deployment workflow using Dockerfiles and Docker Compose.
+  </Card>
+</Cards>
+
+## Choosing the Right Guide
+
+Use the guides based on the operational model you want:
+
+- Start with **Solid App Template** when you want the deployment paths explained from the generated project structure.
+- Choose **Virtual Machine** when your team wants direct control over Linux, process management, reverse proxying, and TLS setup.
+- Choose **Docker** when you want a portable runtime definition and a reproducible way to move the same application shape across environments.
+- Choose **Amazon ECS** when you want container-based deployment on AWS without managing the underlying servers directly.
+
+Each guide assumes you already have a working SolidX project and are now deciding how to run it safely in production.
+
+Whichever path you take, see [Redis](/docs/solidx/developer-docs/going-live/redis-configuration) for the memory settings recommended on the instance backing SolidX sessions and cache.

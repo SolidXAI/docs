@@ -1,0 +1,12 @@
+{
+  "title": "Reference",
+  "pages": [
+    "applications",
+    "feature-testing",
+    "scenarios",
+    "test-runs",
+    "automation",
+    "coverage-and-security"
+  ],
+  "icon": "book-open"
+}

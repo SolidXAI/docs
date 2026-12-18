@@ -1,0 +1,51 @@
+---
+title: Manage artifacts and retention
+description: Set how long Test Hub keeps runs and their evidence.
+icon: archive
+---
+
+Open **Settings** to configure recording, authoring, failure handling, retention, and mobile defaults.
+
+## Run behavior
+
+| Setting | Effect |
+| --- | --- |
+| **Record video** | Records a whole-run browser or device video for UI/mixed and mobile runs. An API-only run has no video. |
+| **Keep videos of passing runs** | When off, a video is kept only if a UI scenario failed. Turn it on to keep videos of passing runs too. |
+| **Live preview of authoring** | Shows the agent's browser in the authoring chat's browser panel while it works. |
+| **Stop run on first test scenario failure** | Stops a run at the first failed scenario. When off, every scenario runs, but a failed scenario's dependents are skipped; the run is still marked failed. |
+
+**Record video** is on by default; **Keep videos of passing runs** is off by default. The Start Run dialog states whether recording is on and when the video will be kept. Change either setting in **Settings**.
+
+## Retention
+
+Run retention and artifact retention are separate switches, each with a preset duration:
+
+| Preset | Days |
+| --- | --- |
+| **2 weeks** | 14 |
+| **1 month** | 30 |
+| **3 months** | 90 |
+| **6 months** | 180 |
+| **1 year** | 365 |
+
+- **Run retention** purges old runs and their artifacts.
+- **Artifact retention** purges captured run videos, logs, and network data after the selected period.
+
+Choose periods that allow enough time to investigate failures and meet your data retention requirements. Before shortening retention, preserve any evidence needed for an open investigation.
+
+## Mobile defaults
+
+| Setting | Effect |
+| --- | --- |
+| **Default Appium capabilities** | A JSON object sent with every mobile run and discovery session. An application's own capabilities override these key by key. |
+| **Default Android emulator** | The AVD used for mobile scenario recording unless another device is named, for example `TestHub_Pixel`. |
+| **Default iOS Simulator** | The Simulator name or id used for mobile scenario recording unless another device is named. |
+
+<Callout type="warning" title="Artifacts can expose application data">
+  Whole-run videos, browser console and network logs, device logs, and API request and response bodies can contain personal or confidential test data. Prefer dedicated demo or staging accounts and restrict access to runs.
+</Callout>
+
+For an individual run, **Start Run → Advanced options** controls failure artifacts, API logs, and whether the browser window is visible. See [Run a test suite](/docs/test-hub/reference/test-runs/run-a-test-suite).
+
+<DocScreenshot src="/img/test-hub/settings.png" alt="Test Hub Settings shows run recording, failure handling, and retention controls." caption="Settings controls recording and how long runs and artifacts are retained." width={1802} height={1392} />

@@ -1,0 +1,124 @@
+---
+title: Testing
+icon: "test-tube"
+description: Comprehensive guide to SolidX testing architecture, workflow, vocabulary, and execution.
+summary: This section explains how testing works in SolidX across metadata-driven API testing, Playwright-based UI end-to-end testing, shared testing primitives, test data management, and the operational workflow for bringing the system into SUT mode and running automated tests safely.
+sidebar_position: 2.5
+---
+
+<Callout type="info" title="Mental Model">
+
+SolidX testing is a single metadata-driven system with multiple execution modes.
+
+- `testing` metadata defines fixtures, custom specs, users, roles, and scenarios.
+- The workflow prepares the system under test through setup, seed, load, run, and teardown.
+- The engine executes `api`, `ui`, and `mixed` scenarios through shared runtime primitives.
+
+The important distinction is that API testing and UI testing are different adapters on top of the same testing model, not two unrelated frameworks.
+
+</Callout>
+
+SolidX provides a **metadata-driven testing system** that supports:
+
+- Automated API testing.
+- Automated frontend end-to-end testing using Playwright.
+- Shared assertions and utility steps.
+- Managed test data setup and teardown.
+- CLI-driven workflows for bringing the application into **system under test (SUT)** mode.
+
+The important idea is that API and UI tests are not treated as two unrelated systems. They run through a shared testing engine and a shared scenario model, while using different adapters underneath.
+
+## What This Section Covers
+
+<Cards>
+  <Card title="Architecture" href="/docs/solidx/developer-docs/testing/architecture">
+    Understand how the engine, adapters, step registry, runtime context, and reporter fit together.
+  </Card>
+  <Card title="Workflow" href="/docs/solidx/developer-docs/testing/workflow">
+    Follow the operational sequence for setup, seeding, fixture loading, execution, and teardown.
+  </Card>
+  <Card title="Vocabulary" href="/docs/solidx/developer-docs/testing/vocabulary">
+    Learn the terms used across scenarios, runtime primitives, and testing operations.
+  </Card>
+  <Card title="Authoring Scenarios" href="/docs/solidx/developer-docs/testing/authoring-scenarios">
+    Write `testing` metadata, structure scenarios, and compose reusable steps.
+  </Card>
+  <Card title="API Testing" href="/docs/solidx/developer-docs/testing/api-testing">
+    Use the API adapter, shared assertions, and response-driven workflows effectively.
+  </Card>
+  <Card title="UI Testing" href="/docs/solidx/developer-docs/testing/ui-testing">
+    Use Playwright-backed UI automation inside the shared SolidX testing engine.
+  </Card>
+  <Card title="Random Test Data" href="/docs/solidx/developer-docs/testing/random-test-data">
+    Generate emails, phone numbers, PANs, invoice IDs and dates that never repeat in a run, and use the current date.
+  </Card>
+  <Card title="Timeouts and Waiting" href="/docs/solidx/developer-docs/testing/timeouts">
+    Change how long steps wait when the defaults are not right for your application.
+  </Card>
+</Cards>
+
+## Read This In Order
+
+If you are new to SolidX testing, the best reading order is:
+
+1. [Workflow](/docs/solidx/developer-docs/testing/workflow)
+2. [Vocabulary](/docs/solidx/developer-docs/testing/vocabulary)
+3. [Architecture](/docs/solidx/developer-docs/testing/architecture)
+4. [Authoring Scenarios](/docs/solidx/developer-docs/testing/authoring-scenarios)
+5. [API Testing](/docs/solidx/developer-docs/testing/api-testing)
+6. [UI Testing](/docs/solidx/developer-docs/testing/ui-testing)
+
+## What SolidX Testing Looks Like In Practice
+
+A typical test run looks like this:
+
+<Steps>
+  <Step>
+    Create isolated test datasources with `solidctl test data --setup`.
+  </Step>
+  <Step>
+    Seed metadata into the fresh databases with `solidctl seed`.
+  </Step>
+  <Step>
+    Load test fixtures, roles, and users from module metadata with `solidctl test data --load`.
+  </Step>
+  <Step>
+    Run API and/or UI scenarios through the shared testing engine.
+  </Step>
+  <Step>
+    Tear everything down and restore the original environment with `solidctl test data --teardown`.
+  </Step>
+</Steps>
+
+At runtime, the testing engine:
+
+- Loads `testing.scenarios` from module metadata.
+- Filters scenarios by id or tag.
+- Registers built-in API, UI, assert, util, and custom spec steps.
+- Interpolates environment variables, params, test data, and saved resources.
+- Executes each scenario through the shared engine.
+
+## Where Testing Configuration Lives
+
+Testing support is declared in module metadata under the `testing` key. That metadata can contain:
+
+- `specs` for custom test spec registration.
+- `roles` and `users` for testing-oriented identity setup.
+- `data` for test fixtures.
+- `scenarios` for executable test flows.
+
+## Operational Entry Point
+
+The operational entry point for testing is `solidctl`.
+
+The main commands you will use are:
+
+```bash
+solidctl test data --setup
+solidctl seed
+solidctl test data --load
+solidctl test run --module <module-name>
+solidctl test data --teardown
+```
+
+For the command reference itself, see [solidctl Reference](/docs/solidx/developer-docs/solidctl-commands).

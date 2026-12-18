@@ -1,0 +1,56 @@
+---
+title: Publish to regression
+description: Review a feature's additions, updates, and retirements before changing the saved suite.
+icon: clipboard-check
+---
+
+Choose **Publish to regression** from the feature header to review what will change in the application's saved scenarios. Publishing applies the feature's plan items together; it is the point where feature drafts become part of the regression suite.
+
+## Review each change
+
+| Change | Review before publishing |
+| --- | --- |
+| **Added** | The complete new scenario definition. |
+| **Updated** | The differences between the existing scenario and the draft. |
+| **Retired** | The scenario being retired and the reason it is no longer needed. |
+
+Expand the review entries to inspect definitions and changes. Confirm the feature is deployed where the regression suite runs before ticking **This feature is deployed where the regression suite runs**.
+
+<Callout type="warning" title="Review the deployment as well as the test">
+A feature preview can pass while the regression environment still runs older code. Publishing scenarios does not deploy the application. Confirm the target environment contains the feature before completing the review.
+</Callout>
+
+<DocVideo
+  src="/videos/test-hub/feature-publish-2026-12.mp4"
+  poster="/videos/test-hub/feature-publish-2026-12-poster.jpg"
+  title="Publish feature scenarios to regression"
+  caption="Review the changes and publish the feature scenarios to the saved suite."
+/>
+
+## Resolve publishing problems
+
+<Accordions>
+  <Accordion title="Drafts not verified">
+The review identifies drafts whose last run failed or that were not run on the latest changes. Run and fix them before publishing. Test Hub applies its completion checks when publishing a feature that is still in testing.
+  </Accordion>
+  <Accordion title="Plan items not covered">
+Each planned step must be represented by draft steps or a recorded coverage gap. Fix the missing mapping or coverage first. When the review explicitly offers **Publish anyway, without covering these plan items**, that choice records the override on the feature. Read the listed omissions before accepting it; the option is available only when the remaining publishing checks allow it.
+  </Accordion>
+  <Accordion title="A scenario changed while the feature was being tested">
+An Update or Retire item refers to the scenario version used when the plan was saved. If someone has changed that scenario since, the review shows a conflict and the latest definition. Merge the intended changes into the draft, test again, and refresh the review. A conflict stops the publication; the other items are not partially published.
+  </Accordion>
+  <Accordion title="The plan only retires scenarios">
+There are no draft scenarios to run. Review and confirm the retirements and their reasons, as well as the deployment confirmation shown in the publish review.
+  </Accordion>
+</Accordions>
+
+## Check the published suite
+
+After publishing, open **Scenarios** to inspect the added or updated scenarios. The scenario header shows its version. Use **Show retired** to find retired scenarios: they remain available for inspection but are view only and cannot be selected for a new run.
+
+Run the relevant regression subset against its intended environment and [review the results](/docs/test-hub/reference/test-runs/review-results-and-investigate-failures). Keep the feature's plan and evidence as the context for those changes.
+
+<Cards>
+  <Card title="Review saved scenarios" href="/docs/test-hub/reference/scenarios/manage-and-refine-scenarios">Inspect the definition, properties, dependencies, and run history.</Card>
+  <Card title="Run the regression suite" href="/docs/test-hub/reference/test-runs/run-a-test-suite">Choose scenarios and an environment for the next run.</Card>
+</Cards>

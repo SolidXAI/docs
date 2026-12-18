@@ -1,0 +1,44 @@
+---
+title: Extending SolidX
+icon: "puzzle-piece"
+description: Reference for extending SolidX through generated code, frontend customization, and backend customization.
+summary: Covers the supported extension points for generated code, frontend modules, backend services, and other project-specific SolidX customization.
+---
+
+import { BookOpen, Cpu, Palette, Server } from 'lucide-react';
+
+<Callout type="info" title="Mental Model">
+
+Extending SolidX is primarily about choosing the correct layer for customization and preserving the distinction between metadata-driven behavior and project-specific implementation.
+
+- `Generated code` provides the baseline structure and default runtime composition.
+- `Frontend customization` targets user-facing workflows, layout behavior, widgets, routes, and UI extensions.
+- `Backend customization` targets domain logic, integrations, runtime policies, and non-declarative behavior.
+
+This section documents where customization belongs so implementation stays aligned with framework conventions rather than bypassing them.
+</Callout>
+
+This section outlines how to extend SolidX to build your own functional modules, such as a `school-fees-portal`.
+
+SolidX provides a code-generation workflow that scaffolds the baseline structure for new modules so you can focus directly on business logic rather than foundational setup.
+
+In addition to scaffolding, SolidX supports customization across both frontend and backend layers. You can tailor UI components, adjust generated behavior, or introduce project-specific runtime logic where the default platform behavior is not enough.
+
+## Extension Areas
+
+SolidX provides the following extension areas:
+
+<Cards>
+  <Card icon={<Cpu />} title="Code Generation" href="/docs/solidx/developer-docs/extending/code-generation">
+    Generate the baseline structure for new modules and models, including controllers, services, entities, DTOs, repositories, and default frontend layout metadata.
+  </Card>
+  <Card icon={<Palette />} title="Frontend Customization" href="/docs/solidx/developer-docs/extending/frontend-customization">
+    Customize generated UI behavior through layouts, widgets, buttons, routes, custom pages, event handlers, and other module-specific frontend extensions.
+  </Card>
+  <Card icon={<Server />} title="Backend Customization" href="/docs/solidx/developer-docs/extending/backend-customization">
+    Extend the NestJS backend with services, controllers, providers, middleware, integrations, subscribers, scheduled jobs, and business-specific runtime behavior.
+  </Card>
+  <Card icon={<BookOpen />} title="Built-in Reference" href="/docs/solidx/developer-docs/extending/reference">
+    Review the built-in providers, widgets, primitives, and extension surfaces that already ship with SolidX before implementing custom versions.
+  </Card>
+</Cards>

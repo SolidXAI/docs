@@ -1,0 +1,29 @@
+---
+title: Schedule test runs
+description: Run an authored suite on a recurring schedule.
+icon: calendar-clock
+---
+
+Schedule a suite after a manual run succeeds reliably with the same application target, credentials, and data. Scheduled runs execute without your browser session, so the runner must be able to reach the target on its own.
+
+## Create the schedule
+
+Open **Schedules** and choose **Add**, or open an existing schedule to edit it. The form sets:
+
+| Field | Notes |
+| --- | --- |
+| **Application** | Fixed when editing an existing schedule. |
+| **Scenario tags** | Optional. The tags used by the application's scenarios; leave empty for all authored scenarios. |
+| **Viewport** | Desktop, mobile, or custom size for a browser application. A mobile application runs on a device. |
+| **Repeat** | Every few minutes, hourly, daily, weekly, monthly, or a custom cron expression. |
+| **Active** | Paused schedules are kept but do not run. |
+
+An application can have several schedules, such as an hourly smoke suite and a nightly full run. Times and the **Next runs** preview use IST, the clock the server evaluates schedules in.
+
+For a custom schedule, enter five cron fields separated by spaces: minute, hour, day of month, month, and day of week. Check the description and preview before saving.
+
+Choose **Create schedule** or **Save changes**. Open the first scheduled result to verify that the environment and test account worked without manual intervention.
+
+<DocScreenshot src="/img/test-hub/scheduling.png" alt="The new schedule form has application, scenario tags, viewport, repeat interval, and active controls." caption="Choose an application and the run schedule before creating it." width={2148} height={1482} />
+
+Use [notifications](/docs/test-hub/reference/automation/email-and-webhook-notifications) so failures reach an owner. Revisit the schedule after changing the deployment URL, sign-in method, or suite contents.
