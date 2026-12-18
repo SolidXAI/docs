@@ -19,12 +19,13 @@ In the current setup, users typically see these three provider choices:
 | `private-filesystem` | filesystem | private local file storage |
 | `default-filesystem` | filesystem | normal local file storage |
 | `default-aws-s3` | aws-s3 | S3-based file storage |
+| `default-azure-blob-storage` | azure-blob-storage | Azure Blob Storage-based file storage |
 
 ## What Makes Media Private?
 
 For local private files, the user must select the **`private-filesystem`** provider on the media field.
 
-That is the provider intended for private filesystem storage. If the field uses `default-filesystem` or `default-aws-s3`, the file follows that provider's behavior instead.
+That is the provider intended for private filesystem storage. If the field uses `default-filesystem`, `default-aws-s3` or `default-azure-blob-storage`, the file follows that provider's behavior instead.
 
 When a private provider is used:
 - users still upload files in the normal way
@@ -49,6 +50,7 @@ In your current setup, the important choices are:
 - `private-filesystem` for private local files
 - `default-filesystem` for regular local files
 - `default-aws-s3` for S3 files
+- `default-azure-blob-storage` for Azure Blob Storage files
 
 If you want private filesystem behavior, select **`private-filesystem`**.
 
@@ -62,6 +64,7 @@ In the field configuration, select the correct **Media Storage Provider**:
 - choose `private-filesystem` for private local files
 - choose `default-filesystem` for standard local files
 - choose `default-aws-s3` for S3-backed files
+- choose `default-azure-blob-storage` for Azure-backed files
 
 ### 3. Use The Form Normally
 
@@ -92,6 +95,7 @@ SolidX stores the file with the selected provider and keeps it linked to the rec
 - The default private local directory is `media-private-files-storage`.
 - `default-filesystem` is the normal filesystem option.
 - `default-aws-s3` is the S3 option.
+- `default-azure-blob-storage` is the Azure Blob Storage option. A private Azure provider returns a read-only SAS URL that expires after `signedUrlExpiry` minutes.
 - If a provider is configured for private access, SolidX returns an expiring signed URL instead of a permanent public URL.
 - If no custom expiry is set, the signed URL expiry defaults to `60` minutes.
 

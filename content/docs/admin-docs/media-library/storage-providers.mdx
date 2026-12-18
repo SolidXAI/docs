@@ -12,6 +12,7 @@ In your current setup, users generally work with three provider options:
 - `private-filesystem`
 - `default-filesystem`
 - `default-aws-s3`
+- `default-azure-blob-storage`
 
 ## Supported Providers
 
@@ -48,13 +49,46 @@ In your current setup, users generally work with three provider options:
     }
     ```
   </Card>
+  <Card icon={<Cloud />} title="Azure Blob Storage">
+    - **Description**: Store files in Azure Blob Storage containers
+    - **Use Case**: Production environments hosted on Azure, scalable applications
+    - **Common Option**: `default-azure-blob-storage`
+    - **Configuration**: Set the provider's `bucketName` to the container name. Region is not used. The storage account is set in the server environment (see [Azure Blob Storage setup](#azure-blob-storage-setup)).
+  </Card>
 </Cards>
+
+## Azure Blob Storage Setup
+
+1. **Create a container** in your storage account, for example `media-public` for public files and `media-private` for private files.
+2. **Give SolidX access to the account.** Set one of the following in the server environment:
+   - `AZURE_STORAGE_CONNECTION_STRING`
+   - `AZURE_STORAGE_ACCOUNT_NAME` and `AZURE_STORAGE_ACCOUNT_KEY`
+   - `AZURE_STORAGE_ACCOUNT_NAME` alone, to sign in with an Azure identity (a managed identity, an Azure CLI sign-in, or `AZURE_CLIENT_ID`, `AZURE_TENANT_ID` and `AZURE_CLIENT_SECRET`)
+3. **Create a provider** of type `azure-blob-storage` and enter the container name as the **Bucket Name**. Leave Region empty.
+4. **Choose public or private** with the provider's **Is Public** setting.
+
+### Public containers
+
+Public files are served from the plain blob URL, so the container must allow anonymous access:
+- In the storage account, turn on **Allow blob anonymous access**. New storage accounts have it off by default.
+- On the container, set the **Public access level** to **Blob (anonymous read access for blobs only)**.
+
+### Private containers
+
+Private files are served through a read-only SAS (shared access signature) URL that expires after the provider's **Signed URL Expiry** (in minutes). Keep the container's public access level at **Private**.
+
+### Roles when signing in with an Azure identity
+
+When SolidX uses an Azure identity instead of an account key, assign it these roles on the storage account:
+- **Storage Blob Data Contributor**: upload, read and delete files.
+- **Storage Blob Delegator**: needed to create SAS URLs for private files.
 
 ## Which Option Should The User Pick?
 
 - Choose `private-filesystem` when the file must stay private on local storage.
 - Choose `default-filesystem` for normal filesystem uploads.
 - Choose `default-aws-s3` when the file should be stored in S3.
+- Choose `default-azure-blob-storage`, or your own Azure provider, when the file should be stored in Azure Blob Storage.
 
 If you want private local-file behavior, the media field should use `private-filesystem`.
 
