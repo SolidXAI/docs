@@ -30,7 +30,7 @@ Set `draftPublishWorkflow: true` in the model's metadata JSON:
 
 <Callout type="info" title="Automatic CRUD Support">
 
-No service or controller changes needed - the CRUD layer picks this up automatically, the same way [Soft Delete](/docs/recipes/soft-delete) does.
+No service or controller changes needed - the CRUD layer picks this up automatically, the same way [Soft Delete](/docs/solidx/recipes/soft-delete) does.
 
 </Callout>
 
@@ -56,7 +56,7 @@ Turning this flag on for a model that already exists requires re-running code ge
 | `is_published` | `@Column`, default `false` | `true` on at most one version per chain - whichever version is currently served as "published". |
 | `is_latest` | `@Column`, default `true` | `true` on exactly one version per chain - the most recently created/edited version. |
 | `initial_entity_version_id` | `@Column`, nullable | Set to the record's own id right after its first save. Every later version copied from it shares this same value - this is what links versions into a chain. |
-| `published_tracker` | `@Column`, default `"na"` | A uniqueness helper, same idea as `deleted_tracker` in [Soft Delete](/docs/recipes/soft-delete). |
+| `published_tracker` | `@Column`, default `"na"` | A uniqueness helper, same idea as `deleted_tracker` in [Soft Delete](/docs/solidx/recipes/soft-delete). |
 
 <Callout type="note" title="Why `publishedTracker` Exists">
 
@@ -160,7 +160,7 @@ Status is derived, not stored, from three fields:
   </TabItem>
   <TabItem value="recover" label="Recover">
 
-  Recovering a [soft-deleted](/docs/recipes/soft-delete) version always makes the recovered row `isLatest: true` and every other version in its chain `isLatest: false` - regardless of whether a newer version already exists and was latest before the recover. Recovering an old version can silently demote today's actual latest draft.
+  Recovering a [soft-deleted](/docs/solidx/recipes/soft-delete) version always makes the recovered row `isLatest: true` and every other version in its chain `isLatest: false` - regardless of whether a newer version already exists and was latest before the recover. Recovering an old version can silently demote today's actual latest draft.
 
   Bulk-recovering several deleted versions from the same chain at once doesn't error, but whichever one is processed last wins `isLatest` - and that processing order isn't guaranteed to match the order of ids you passed in.
 
@@ -191,7 +191,7 @@ Status is derived, not stored, from three fields:
 - A status pill (Draft / Published / Archived) renders in the notebook tab bar.
 - A read-only **Version History** tab is automatically appended to the form's layout, listing every version in the chain with its status, audit info, and a link to open any version - except when the chain has exactly one version (a fresh record that's never been edited or published), in which case the tab renders "No versions found" rather than listing that single row.
 - Fields on an archived (non-latest) version render read-only, since only the latest version can be edited.
-- An **Info** tab showing Created/Updated At/By plus Published At/By and the status pill is shared with [Internationalisation](/docs/recipes/internationalisation) - it appears whenever either feature is enabled on the model, not only draft/publish.
+- An **Info** tab showing Created/Updated At/By plus Published At/By and the status pill is shared with [Internationalisation](/docs/solidx/recipes/internationalisation) - it appears whenever either feature is enabled on the model, not only draft/publish.
 
 **List view**:
 

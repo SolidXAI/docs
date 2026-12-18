@@ -11,11 +11,11 @@ solidx_concerns: [backend.custom_dynamic_selection_providers, dynamic_selection_
 ## Overview
 
 SolidX ships with two built-in dynamic selection providers so you can wire up common dropdown patterns without writing any code.
-If you need something more advanced, see [Dynamic Selection Providers](/docs/developer-docs/extending/backend-customization/dynamic-selection-providers) for creating your own.
+If you need something more advanced, see [Dynamic Selection Providers](/docs/solidx/developer-docs/extending/backend-customization/dynamic-selection-providers) for creating your own.
 
 | Provider | Use case |
 |---|---|
-| `ListOfValuesSelectionProvider` | Populate a dropdown from [List of Values](/docs/developer-docs/metadata_schema/list-of-values) metadata entries |
+| `ListOfValuesSelectionProvider` | Populate a dropdown from [List of Values](/docs/solidx/developer-docs/metadata_schema/list-of-values) metadata entries |
 | `PseudoForeignKeySelectionProvider` | Populate a dropdown from records in **any existing model**, creating a lightweight foreign-key-style relationship without a formal database relation |
 
 ## ListOfValuesSelectionProvider
@@ -80,9 +80,9 @@ The context object passed via `selectionDynamicProviderCtxt` accepts:
 </Steps>
 
 <Callout type="info" title="Where LOV Data Comes From">
-  The LOV entries themselves are defined in your module's metadata file under the <code>listOfValues</code> key. See the <a href="/docs/developer-docs/metadata_schema/list-of-values">List of Values metadata schema</a> for details on how to define them.
+  The LOV entries themselves are defined in your module's metadata file under the <code>listOfValues</code> key. See the <a href="/docs/solidx/developer-docs/metadata_schema/list-of-values">List of Values metadata schema</a> for details on how to define them.
   
-  You can also refer to <a href="/docs/admin-docs/settings#list-of-values">Configuring List of Values</a> for instructions on how to manage LOV entries via the admin UI.
+  You can also refer to <a href="/docs/solidx/admin-docs/settings#list-of-values">Configuring List of Values</a> for instructions on how to manage LOV entries via the admin UI.
 </Callout>
 
 
@@ -165,5 +165,5 @@ The context object passed via `selectionDynamicProviderCtxt` accepts:
 <Callout type="info" title="When to use which?">
   - Use **`ListOfValuesSelectionProvider`** when your options are a fixed, admin-managed set defined in metadata (e.g. statuses, categories, industries).
   - Use **`PseudoForeignKeySelectionProvider`** when your options come from **live records** in another model (e.g. countries, clients, products).
-  - If neither fits, [create a custom dynamic selection provider](/docs/developer-docs/extending/backend-customization/dynamic-selection-providers).
+  - If neither fits, [create a custom dynamic selection provider](/docs/solidx/developer-docs/extending/backend-customization/dynamic-selection-providers).
 </Callout>

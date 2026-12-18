@@ -125,7 +125,7 @@ listView.applySavedFilter("Filter By Priority", { priorityValues: ["High", "Urge
 
 The built-in saved-filter list (rendered from the search bar) deliberately excludes any saved filter with unbound variables - clicking it there would have no way to collect the variable's value, so the apply would just fail. This is intentional, not a bug to route around.
 
-To make an unbound-variable filter selectable, build a small `listHeaderAction` component (see [List View Buttons](/docs/developer-docs/extending/frontend-customization/list-view-buttons)) that collects or resolves the value itself, then calls `applySavedFilter` directly:
+To make an unbound-variable filter selectable, build a small `listHeaderAction` component (see [List View Buttons](/docs/solidx/developer-docs/extending/frontend-customization/list-view-buttons)) that collects or resolves the value itself, then calls `applySavedFilter` directly:
 
 ```ts
 import { getListView, getRegisteredListViewIds, getSession } from "@solidxai/core-ui";
@@ -150,7 +150,7 @@ if (employee?.employeeId) {
 }
 ```
 
-See [List View Events](/docs/developer-docs/extending/frontend-customization/list-view-events#applying-a-saved-filter-as-the-default-on-first-load) for the safe way to auto-apply one of these on list load, without needing a button click.
+See [List View Events](/docs/solidx/developer-docs/extending/frontend-customization/list-view-events#applying-a-saved-filter-as-the-default-on-first-load) for the safe way to auto-apply one of these on list load, without needing a button click.
 
 ## Typical External Usage
 
@@ -207,6 +207,6 @@ if (listView) {
 
 ## Related
 
-- [List View Events](/docs/developer-docs/extending/frontend-customization/list-view-events)
-- [List View Buttons](/docs/developer-docs/extending/frontend-customization/list-view-buttons)
-- [Bespoke Frontend](/docs/developer-docs/extending/frontend-customization/bespoke-frontend-ui)
+- [List View Events](/docs/solidx/developer-docs/extending/frontend-customization/list-view-events)
+- [List View Buttons](/docs/solidx/developer-docs/extending/frontend-customization/list-view-buttons)
+- [Bespoke Frontend](/docs/solidx/developer-docs/extending/frontend-customization/bespoke-frontend-ui)

@@ -38,79 +38,79 @@ The following components are tracked by the Solid Registry:
 
 **Purpose:** Populate your database with initial or default data (e.g., system roles, default fee types).  
 **How it works:** The registry maintains a catalog of all available seeders. Developers can easily list, execute, or selectively run seeders.  
-**See also:** [Metadata Schema Overview](/docs/developer-docs/metadata_schema)
+**See also:** [Metadata Schema Overview](/docs/solidx/developer-docs/metadata_schema)
 
 ### Scheduled Jobs
 
 **Purpose:** Define recurring tasks such as reminders, report generation, and cleanup jobs.  
 **How it works:** Registered jobs are tied into the scheduling engine. The registry ensures all jobs are loaded, discoverable, and can be managed or paused centrally.  
-**See also:** [Jobs & Scheduling](/docs/developer-docs/extending/backend-customization/scheduled-jobs)
+**See also:** [Jobs & Scheduling](/docs/solidx/developer-docs/extending/backend-customization/scheduled-jobs)
 
 ### Selection Providers
 
 **Purpose:** Provide dynamic values for selection fields in the UI (e.g., dropdowns, filters).  
 **How it works:** A `@SelectionProvider` class can be created, registered, and then consumed by form components. The registry ensures all providers are globally available without additional wiring.  
-**See also:** [Field Metadata](/docs/developer-docs/metadata_schema/field-metadata)
+**See also:** [Field Metadata](/docs/solidx/developer-docs/metadata_schema/field-metadata)
 
 ### Computed Fields
 
 **Purpose:** Derive field values dynamically based on logic (e.g., total amount, status based on conditions).  
 **How it works:** Each computed field provider is registered with metadata, making them discoverable by the runtime when evaluating entity fields.  
-**See also:** [Computed Fields](/docs/developer-docs/extending/backend-customization/computation-providers)
+**See also:** [Computed Fields](/docs/solidx/developer-docs/extending/backend-customization/computation-providers)
 
 ### Solid Database Modules
 
 **Purpose:** Define your application’s database schema, models, and relations.  
 **How it works:** Modules (like Fees, School, Library) are registered in the Solid Registry, ensuring schema consistency and discoverability across the application.  
-**See also:** [Modules Overview](/docs/admin-docs/module-builder/module-management)
+**See also:** [Modules Overview](/docs/solidx/admin-docs/module-builder/module-management)
 
 ### Controllers
 
 **Purpose:** Handle incoming HTTP requests and expose routes.  
 **How it works:** The registry tracks all controllers, enabling automated route mapping and simplifying metadata introspection for APIs.  
-**See also:** [Controllers](/docs/developer-docs/extending/backend-customization/extending-controllers)
+**See also:** [Controllers](/docs/solidx/developer-docs/extending/backend-customization/extending-controllers)
 
 ### Security Rules
 
 **Purpose:** Restrict access to entities and fields based on roles and policies.  
 **How it works:** The registry stores all declared rules. Every query automatically applies these rules by resolving them from the registry.  
-**See also:** [Security Rules](/docs/developer-docs/extending/backend-customization/security-rules)
+**See also:** [Security Rules](/docs/solidx/developer-docs/extending/backend-customization/security-rules)
 
 ### Locales
 
 **Purpose:** Manage localization, translations, and regional formats.  
 **How it works:** Each locale configuration is registered at startup. Applications can dynamically switch or apply formats based on user preference.  
-**See also:** [Localization](/docs/developer-docs/extending/backend-customization/solid-registry)
+**See also:** [Localization](/docs/solidx/developer-docs/extending/backend-customization/solid-registry)
 
 ### Dashboard Variable Selection Providers
 
 **Purpose:** Provide dynamic lists of variables for dashboards (e.g., filters like branch, department, or timeframe).  
 **How it works:** Developers can implement new providers that populate variables at runtime. The registry ensures these providers are available to all dashboards.  
-**See also:** [Dashboards](/docs/developer-docs/extending/backend-customization/dashboard-providers)
+**See also:** [Dashboards](/docs/solidx/developer-docs/extending/backend-customization/dashboard-providers)
 
 ### Dashboard Question Data Providers
 
 **Purpose:** Supply data sources for dashboard questions (charts, KPIs, summaries).  
 **How it works:** Providers can query APIs, databases, or aggregates. The registry makes them available for dynamic dashboard rendering.  
-**See also:** [Dashboard Questions](/docs/developer-docs/extending/backend-customization/solid-registry)
+**See also:** [Dashboard Questions](/docs/solidx/developer-docs/extending/backend-customization/solid-registry)
 
 ### Error Code Providers
 
 **Purpose:** Translate raw exceptions into stable, client-facing error codes with a safe message and HTTP status.  
 **How it works:** Each `@ErrorCodeProvider` class contributes rules into one merged, priority-sorted chain. The exception filter resolves every unhandled error through that chain, so the code a client receives is consistent across the application.  
-**See also:** [Error Code Providers](/docs/developer-docs/extending/backend-customization/error-code-providers)
+**See also:** [Error Code Providers](/docs/solidx/developer-docs/extending/backend-customization/error-code-providers)
 
 ### Settings Providers
 
 **Purpose:** Declare application configuration in code and surface it on the admin Settings screen.  
 **How it works:** Each `@SettingsProvider` class returns setting definitions that the registry merges into a single schema. Values stored in the database are layered on top, and the result is cached for fast lookup at runtime.  
-**See also:** [Settings Providers](/docs/developer-docs/extending/backend-customization/settings-providers)
+**See also:** [Settings Providers](/docs/solidx/developer-docs/extending/backend-customization/settings-providers)
 
 ### Login Extension Providers
 
 **Purpose:** Run custom checks - typically against a third-party system - after a user's password or OTP has been verified, and before a token is issued.  
 **How it works:** Each `@LoginExtensionProvider` class is run in priority order during login. Any provider can deny the login; none can grant one. With no provider registered, login is unaffected.  
-**See also:** [Login Extension Providers](/docs/developer-docs/extending/backend-customization/login-extension-providers)
+**See also:** [Login Extension Providers](/docs/solidx/developer-docs/extending/backend-customization/login-extension-providers)
 
 
 

@@ -15,6 +15,11 @@ const config = {
         destination: '/docs/test-hub/getting-started/quickstart',
         permanent: false,
       },
+      {
+        source: '/docs/product-modules',
+        destination: '/docs/test-hub/getting-started/quickstart',
+        permanent: true,
+      },
       ...['/docs/product-modules/test-hub', '/docs/solidx/product-modules/test-hub'].flatMap((source) => [
         {
           source,

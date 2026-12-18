@@ -230,7 +230,7 @@ Each executable step can include:
 - `spec`: Custom spec id for `test.spec`.
 - `timeoutMs`: A limit on how long the whole step may take.
 
-`timeoutMs` here is not the same as `timeoutMs` inside a UI step's `with` block. Use this one to bound a step that could hang, such as `api.request`. Use the one inside `with` to control how long a UI step waits for an element, because it reports which selector it was waiting for. See [Timeouts and Waiting](/docs/developer-docs/testing/timeouts).
+`timeoutMs` here is not the same as `timeoutMs` inside a UI step's `with` block. Use this one to bound a step that could hang, such as `api.request`. Use the one inside `with` to control how long a UI step waits for an element, because it reports which selector it was waiting for. See [Timeouts and Waiting](/docs/solidx/developer-docs/testing/timeouts).
 
 ## Interpolation
 
@@ -243,7 +243,7 @@ Supported token families include:
 - `${params.foo}` for scenario params.
 - `${res:path.to.value}` for saved runtime resources.
 - `${data:modelUserKey["recUserKeyValue"].field}` for test data lookups.
-- `${random:generator}` for generated values such as emails, phone numbers and dates, never repeated within a run. See [Random Test Data](/docs/developer-docs/testing/random-test-data).
+- `${random:generator}` for generated values such as emails, phone numbers and dates, never repeated within a run. See [Random Test Data](/docs/solidx/developer-docs/testing/random-test-data).
 - `${now:date}` for the current date or time, optionally shifted: `${now:date(offset=+7d)}`.
 
 <Callout type="info" title="Interpolation Rule">
@@ -458,6 +458,6 @@ Recommended practices:
 
 <Callout type="info" title="Next">
 
-Continue with [API Testing](/docs/developer-docs/testing/api-testing).
+Continue with [API Testing](/docs/solidx/developer-docs/testing/api-testing).
 
 </Callout>

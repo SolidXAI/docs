@@ -222,7 +222,7 @@ Usage rules:
 
 ## Applying a Saved Filter as the Default on First Load
 
-`onBeforeListDataLoad` doesn't have to return `SolidListUiEventResponse` at all - a handler can return `void` and instead reach into the list's own imperative handle to apply a **saved filter** (including one with [unbound variables](/docs/developer-docs/extending/frontend-customization/list-view-api#saved-filters--unbound-variables)) as the default view. This is the only way to auto-apply an unbound-variable saved filter without a button click, since resolving its variables may need an async lookup the plain saved-filter dropdown has no way to trigger on its own.
+`onBeforeListDataLoad` doesn't have to return `SolidListUiEventResponse` at all - a handler can return `void` and instead reach into the list's own imperative handle to apply a **saved filter** (including one with [unbound variables](/docs/solidx/developer-docs/extending/frontend-customization/list-view-api#saved-filters--unbound-variables)) as the default view. This is the only way to auto-apply an unbound-variable saved filter without a button click, since resolving its variables may need an async lookup the plain saved-filter dropdown has no way to trigger on its own.
 
 The key to doing this safely is the `isInitialLoad` guard: `applySavedFilter` triggers a refetch, which re-runs `onBeforeListDataLoad` - without a guard, that second call would apply the filter again, triggering another refetch, forever. Gating on `event.isInitialLoad !== true` means the second (and every later) invocation returns immediately, since the ref backing it has already flipped to `false`.
 
@@ -282,8 +282,8 @@ Register and reference this handler exactly like any other `onBeforeListDataLoad
 
 ## See Also
 
-- [List API](/docs/developer-docs/extending/frontend-customization/list-view-api)
-- [List View Buttons](/docs/developer-docs/extending/frontend-customization/list-view-buttons)
-- [List View Field Widgets](/docs/developer-docs/extending/frontend-customization/list-view-field-widgets)
-- [Form View Events](/docs/developer-docs/extending/frontend-customization/form-view-events)
-- [Layout Manager](/docs/developer-docs/extending/frontend-customization/layout-manager)
+- [List API](/docs/solidx/developer-docs/extending/frontend-customization/list-view-api)
+- [List View Buttons](/docs/solidx/developer-docs/extending/frontend-customization/list-view-buttons)
+- [List View Field Widgets](/docs/solidx/developer-docs/extending/frontend-customization/list-view-field-widgets)
+- [Form View Events](/docs/solidx/developer-docs/extending/frontend-customization/form-view-events)
+- [Layout Manager](/docs/solidx/developer-docs/extending/frontend-customization/layout-manager)

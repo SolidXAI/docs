@@ -118,7 +118,7 @@ If you're onboarding an **existing** table via datasource introspection instead 
   </TabItem>
   <TabItem value="delete" label="Deleting & Recovering">
 
-  Deleting the **default-locale root row** cascades and [soft-deletes](/docs/recipes/soft-delete) all of its translations too. Deleting a translation row directly only deletes that one row.
+  Deleting the **default-locale root row** cascades and [soft-deletes](/docs/solidx/recipes/soft-delete) all of its translations too. Deleting a translation row directly only deletes that one row.
 
   <Callout type="warning" title="Recover Doesn't Mirror This">
 
@@ -145,7 +145,7 @@ The form/list view-metadata response includes one entry per system locale, telli
 
 ## UI
 
-- The form's side panel gets an **Info** tab (next to Audit Trail) with a locale dropdown, populated from `applicableLocales`. It's disabled while creating the first (default-locale) record. This tab is shared with [Draft & Publish](/docs/recipes/draft-publish) - it appears whenever either feature is enabled, and shows Published At/By plus a status pill too when draft/publish is also on.
+- The form's side panel gets an **Info** tab (next to Audit Trail) with a locale dropdown, populated from `applicableLocales`. It's disabled while creating the first (default-locale) record. This tab is shared with [Draft & Publish](/docs/solidx/recipes/draft-publish) - it appears whenever either feature is enabled, and shows Published At/By plus a status pill too when draft/publish is also on.
 - Switching locale **navigates** - it doesn't edit inline. Picking a locale with an existing translation routes to that record's form (`?locale=fr&...`); picking one with none yet (`entityId: null`) routes to a genuinely blank create form (`/form/new?locale=fr&defaultEntityLocaleId=1`).
 - The list view shows one locale at a time (the default locale, or whatever `locale` is active via the URL or a filter) - there's no built-in locale switcher on the list itself. Add a filter on `localeName` in the generic filter panel if you need one.
 
@@ -157,7 +157,7 @@ Both flags can be enabled together. Each locale gets its **own, fully independen
 - Editing a published translation copies `localeName` and `defaultEntityLocaleId` forward onto the new draft version, so the new version stays correctly tagged to its locale and its root - only the draft/publish columns reset.
 - Publishing, unpublishing, or drafting one locale has zero effect on any other locale's publish state.
 
-If your model has both features and a unique business key, the composite unique index needs all three columns - see [Draft & Publish Workflow](/docs/recipes/draft-publish#database-impact):
+If your model has both features and a unique business key, the composite unique index needs all three columns - see [Draft & Publish Workflow](/docs/solidx/recipes/draft-publish#database-impact):
 
 ```typescript
 @Index(["demoCode", "localeName", "publishedTracker"], { unique: true })

@@ -254,7 +254,7 @@ not respond" - which is exactly the distinction the failure policy acts on.
 If you set a custom `errorCode` or `message` on the result, register a matching
 `IErrorCodeProvider` rule for it in your own module. Without one, the global exception
 filter will not recognize your code and the client falls back to the generic
-`solidx-unknown-error`. See [Error Code Providers](/docs/developer-docs/extending/backend-customization/error-code-providers).
+`solidx-unknown-error`. See [Error Code Providers](/docs/solidx/developer-docs/extending/backend-customization/error-code-providers).
 
 </Callout>
 
@@ -322,6 +322,6 @@ remote ones so a login fails cheaply where possible.
 | 4 | Set `failurePolicy` and `timeoutMs` to match how critical the check is |
 | 5 | Add the class to your module's `providers` array and restart |
 
-**See also:** [Solid Registry](/docs/developer-docs/extending/backend-customization/solid-registry) ·
-[Error Code Providers](/docs/developer-docs/extending/backend-customization/error-code-providers) ·
-[Authentication](/docs/developer-docs/rest-apis/authentication)
+**See also:** [Solid Registry](/docs/solidx/developer-docs/extending/backend-customization/solid-registry) ·
+[Error Code Providers](/docs/solidx/developer-docs/extending/backend-customization/error-code-providers) ·
+[Authentication](/docs/solidx/developer-docs/rest-apis/authentication)

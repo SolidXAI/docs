@@ -35,7 +35,7 @@ The trigger timing determines which interface your provider implements and how t
 | Timing | Operations | Method called | How it runs | When to use |
 |---|---|---|---|---|
 | **Before** | `before-insert`, `before-update`, `before-delete` | `preComputeValue()` | Synchronously, in the same transaction | Value depends only on the triggering entity |
-| **After** | `after-insert`, `after-update`, `after-delete` | `postComputeAndSaveValue()` | Asynchronously, via a [background job](/docs/developer-docs/extending/backend-customization/background-jobs) | Value depends on related records or requires additional writes |
+| **After** | `after-insert`, `after-update`, `after-delete` | `postComputeAndSaveValue()` | Asynchronously, via a [background job](/docs/solidx/developer-docs/extending/backend-customization/background-jobs) | Value depends on related records or requires additional writes |
 
 <Callout type="info">
 
@@ -239,7 +239,7 @@ export interface IEntityPostComputeFieldProvider<TTriggerEntity, TContext>
 }
 ```
 
-- Runs **asynchronously** after the entity is saved, via a [background job](/docs/developer-docs/extending/backend-customization/background-jobs).
+- Runs **asynchronously** after the entity is saved, via a [background job](/docs/solidx/developer-docs/extending/backend-customization/background-jobs).
 - Returns `void` - **you are responsible for all persistence**. The platform does not set or save any field value on your behalf.
 - Use this when the computation needs to **query related records**, or when the result must be **written to a different entity** (like rolling up child totals to a parent).
 - The `modelName` in `computedFieldTriggerConfig` can be **any model** - it does not need to be the model that owns the computed field.
@@ -261,10 +261,10 @@ export interface IEntityComputedFieldProvider {
 
 1. `ComputedEntityFieldSubscriber` listens to `insert`, `update`, and `delete` events across all entities.
 2. On a **before** event - `preComputeValue()` runs synchronously. The returned value is set on the entity and persisted in the same transaction.
-3. On an **after** event - `postComputeAndSaveValue()` is queued as a [background job](/docs/developer-docs/extending/backend-customization/background-jobs) and runs asynchronously. The `ComputedFieldEvaluationSubscriber` handles persistence once the job completes.
+3. On an **after** event - `postComputeAndSaveValue()` is queued as a [background job](/docs/solidx/developer-docs/extending/backend-customization/background-jobs) and runs asynchronously. The `ComputedFieldEvaluationSubscriber` handles persistence once the job completes.
 
 ---
 
 ## Built-in Providers
 
-SolidX ships with several providers for common patterns - generating IDs, concatenating fields, and no-op placeholders. See [Built-in Computation Providers](/docs/developer-docs/extending/reference/built-in-computation-providers) for the full reference with configuration examples and sample outputs.
+SolidX ships with several providers for common patterns - generating IDs, concatenating fields, and no-op placeholders. See [Built-in Computation Providers](/docs/solidx/developer-docs/extending/reference/built-in-computation-providers) for the full reference with configuration examples and sample outputs.

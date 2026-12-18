@@ -11,7 +11,7 @@ The MCP server exposes SolidX tools to external AI clients (Claude Code, Claude 
 
 <Callout type="warning" title="Prerequisite: bootstrap a project first">
 
-This guide assumes you have already scaffolded and started a SolidX project using `solidctl create-app` and `solidctl start:dev`, as described in the main [Getting Started guide](/docs/quick-start). The MCP server runs against an existing project's backend - it does not create one.
+This guide assumes you have already scaffolded and started a SolidX project using `solidctl create-app` and `solidctl start:dev`, as described in the main [Getting Started guide](/docs/solidx/quick-start). The MCP server runs against an existing project's backend - it does not create one.
 
 </Callout>
 
@@ -84,7 +84,7 @@ If Claude Code, Claude Desktop, Cursor, or Codex was **already open** when you r
 
 ## Start the MCP server
 
-If your project is already running via `solidctl start:dev` (the default from the [Getting Started guide](/docs/quick-start)), the MCP server is **already running** — `start:dev` supervises the API, UI, and MCP server together.
+If your project is already running via `solidctl start:dev` (the default from the [Getting Started guide](/docs/solidx/quick-start)), the MCP server is **already running** — `start:dev` supervises the API, UI, and MCP server together.
 
 You only need to start the MCP server separately if you launched the project with a subset of services, for example:
 
@@ -222,12 +222,12 @@ Default server entry name: `solidx-<project>-mcp` (replace `<project>` with your
 | `mcp install` | Auto-configure Claude Code, Claude Desktop, Cursor, and Codex |
 | `mcp start` | Start the MCP server (HTTP) |
 
-Full reference: [solidctl Commands](/docs/developer-docs/solidctl-commands)
+Full reference: [solidctl Commands](/docs/solidx/developer-docs/solidctl-commands)
 
 ---
 
 ## Next Steps
 
 - Drive SolidX from your AI client using the exposed tools.
-- Use the built-in agent instead: see [Using SolidX AI Agent](/docs/quick-start/using-solidx-ai-agent).
-- Go deeper: read the [Reference](/docs/developer-docs/) and [Recipes](/docs/recipes/).
+- Use the built-in agent instead: see [Using SolidX AI Agent](/docs/solidx/quick-start/using-solidx-ai-agent).
+- Go deeper: read the [Reference](/docs/solidx/developer-docs/) and [Recipes](/docs/solidx/recipes/).
